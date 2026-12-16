@@ -1,0 +1,27 @@
+name: Hardware research
+description: Submit reproducible, read-only board observations
+title: "[Hardware research]: "
+labels: ["help wanted"]
+body:
+  - type: input
+    id: board
+    attributes:
+      label: Board identifier and revision
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Read-only method and evidence
+      description: State exact commands/tools, sanitized output, source and confidence.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety confirmation
+      options:
+        - label: No firmware dump, bootloader, calibration/NVRAM, IMEI/SIM identifier or credentials attached.
+          required: true
+        - label: No writes, resets, erase operations or flashing performed.
+          required: true
