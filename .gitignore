@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Build outputs and device images
+output/
+build/
+dist/
+*.bin
+*.img
+*.trx
+*.elf
+*.map
+*.dump
+*.core
+
+# Local device data
+*.log
+*.jsonl
+router-backups/
+private-reports/
