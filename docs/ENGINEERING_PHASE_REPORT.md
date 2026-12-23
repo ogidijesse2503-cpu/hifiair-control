@@ -9,7 +9,7 @@ Base commit: 9f201f82a646da49b5bc875ba3c9331576bfc737
 
 | Phase | Scope | Status |
 |---|---|---|
-| 1 | Repository audit, baseline, CI and source quality | Baseline audited; secure API, tests, Python 3.10–3.12 CI and CycloneDX SBOM generation implemented on an isolated branch. CI passed on the previous branch revision; final dashboard-only correction is queued for CI. |
+| 1 | Repository audit, baseline, CI and source quality | Baseline audited; secure API, tests, Python 3.10–3.12 CI and CycloneDX SBOM generation implemented on an isolated branch. GitHub Actions run 51234898273 passed compilation, both test suites, SBOM generation and artifact upload on all three Python versions. |
 | 2 | Read-only hardware identification | Router IP/HTTP/port evidence and USB composite-device descriptors refreshed; exact PCB, RAM/flash, Wi-Fi and AT function remain incomplete. |
 | 3 | Stock firmware recovery and offline analysis | Blocked: exact binary not found in the repository or Library search; only historical filename/size/hash metadata exists. No complete backup. |
 | 4 | Safe root method and recovery | Blocked: boot chain, signing, partitions, calibration preservation and recovery are unknown; no root method or flashable image is established. |
