@@ -43,3 +43,20 @@ NCC's 2.1 GHz assignment sheet includes the four target operators (MTN, Glo, 9mo
 https://www.ncc.gov.ng/media/1068/view
 
 The HKM0127+ certificate also lists B1. Include B1 in the operator matrix, but confirm the actual serving RAT and EARFCN because the allocation itself does not establish that a particular local site uses LTE rather than UMTS/3G.
+
+
+## Official HKM0127+ supported band specification
+
+HKM's official product page lists the HKM0127+ as ASR1803-based LTE Cat.4 with FDD bands 1/3/5/8 and TDD band 40:
+https://hkm.co.id/product/detail/28
+
+Test priority:
+1. B3 and B8 for each target SIM (MTN, Airtel, Glo, T2).
+2. B1 where the serving network is LTE rather than UMTS.
+3. B40 only where the local serving network uses it.
+4. Do not mark B20/B28/B7/B38 as supported; they are not in the official HKM0127+ published list.
+
+The government HKM0127+ certificate independently lists the frequency ranges for B5/B8/B3/B1/B40:
+https://sertifikasi.postel.go.id/sertifikat/104221
+
+For every test record the SIM's home PLMN, serving PLMN, RAT, EARFCN/band, RSRP, RSRQ, RSSI, SINR, APN and data-session outcome. A B3 pass does not prove B8/B1/B40.
