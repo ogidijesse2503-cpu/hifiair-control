@@ -74,7 +74,9 @@ class DiagnosticInput(BaseModel):
     @field_validator("notes")
     @classmethod
     def clean_notes(cls, value: str) -> str:
-        return "".join(c for c in value if c in "\n\t" or ord(c) >= 32).strip()
+        value = "".join(c for c in value if c in "\n\t" or ord(c) >= 32).strip()
+        value = re.sub(r"(?i)\b(?:imei|imsi|iccid)\s*[:=]?\s*\d{10,22}\b", "[redacted-id]", value)
+        return re.sub(r"(?<!\d)\d{14,22}(?!\d)", "[redacted-number]", value)
 
 
 @router.get("/apn/profiles")
@@ -143,7 +145,13 @@ def export_diagnostics(request: Request):
     stream = io.StringIO(newline="")
     writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore")
     writer.writeheader()
-    writer.writerows(rows)
+    for row in rows:
+        safe_row = {}
+        for key, value in row.items():
+            if isinstance(value, str) and value.startswith(("=", "+", "-", "@", "\t", "\r")):
+                value = "'" + value
+            safe_row[key] = value
+        writer.writerow(safe_row)
     stream.seek(0)
     return StreamingResponse(
         iter([stream.getvalue()]),
