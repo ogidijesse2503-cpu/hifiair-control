@@ -110,12 +110,13 @@ async def request_boundary(request: Request, call_next):
 
     if request.method in {"POST", "PUT", "PATCH", "DELETE"} and request.url.path.startswith("/api/"):
         length = request.headers.get("content-length")
-        if length:
-            try:
-                if int(length) > BODY_LIMIT:
-                    return JSONResponse({"detail": "Request body is too large"}, status_code=413)
-            except ValueError:
-                return JSONResponse({"detail": "Invalid content length"}, status_code=400)
+        if not length:
+            return JSONResponse({"detail": "Content-Length is required for API writes"}, status_code=411)
+        try:
+            if int(length) > BODY_LIMIT:
+                return JSONResponse({"detail": "Request body is too large"}, status_code=413)
+        except ValueError:
+            return JSONResponse({"detail": "Invalid content length"}, status_code=400)
         origin = request.headers.get("origin")
         if not origin:
             return JSONResponse({"detail": "Origin header is required"}, status_code=403)
@@ -144,15 +145,19 @@ async def request_boundary(request: Request, call_next):
 @app.get("/")
 def dashboard(request: Request):
     response = FileResponse(WEB / "index.html", headers={"Cache-Control": "no-store"})
-    response.set_cookie(
-        "hifiair_session",
-        secrets.token_urlsafe(32),
-        httponly=True,
-        secure=request.url.scheme == "https",
-        samesite="strict",
-        max_age=3600,
-        path="/",
-    )
+    # Keep the browser's session stable across refreshes so an active USSD menu
+    # remains owned by the same browser tab/session.
+    session_cookie = request.cookies.get("hifiair_session", "")
+    if len(session_cookie) < 32:
+        response.set_cookie(
+            "hifiair_session",
+            secrets.token_urlsafe(32),
+            httponly=True,
+            secure=request.url.scheme == "https",
+            samesite="strict",
+            max_age=3600,
+            path="/",
+        )
     return response
 
 @app.get("/api/health")
