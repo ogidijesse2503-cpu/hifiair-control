@@ -42,6 +42,12 @@ class ApiBoundaryTests(unittest.TestCase):
         self.assertEqual(reply.json()["status"], "complete")
         self.assertIn("No carrier request was sent", reply.json()["message"])
 
+    def test_delayed_ussd_endpoint_is_safe_in_mock_mode(self):
+        response = self.client.get("/api/ussd/unsolicited")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["events"], [])
+        self.assertFalse(response.json()["session_active"])
+
     def test_missing_origin_is_rejected(self):
         response = self.post("/api/ussd/send", {"code": "*123#"}, origin=None)
         self.assertEqual(response.status_code, 403)
