@@ -11,7 +11,7 @@ Base commit: 9f201f82a646da49b5bc875ba3c9331576bfc737
 |---|---|---|
 | 1 | Repository audit, baseline, CI and source quality | Baseline audited; secure API, tests, Python 3.10–3.12 CI and CycloneDX SBOM generation implemented on an isolated branch. GitHub Actions run 51235061302 passed compilation, both test suites, SBOM generation and artifact upload on all three Python versions. |
 | 2 | Read-only hardware identification | Router IP/HTTP and USB descriptors refreshed; static web asset retrieved read-only; exact PCB, RAM/flash, Wi-Fi and AT function remain incomplete. |
-| 3 | Stock firmware recovery and offline analysis | Blocked: exact binary not found in repository tree or Library search; only historical filename/size/hash metadata exists. No complete backup. |
+| 3 | Stock firmware recovery and offline analysis | Exact OEM update package now recovered and SHA-256 verified; vendor header, CP code regions, LZMA payloads and embedded N11/PXA1803 metadata analyzed offline. It is an update package, not a complete full-flash backup; N10-labelled RFAPI versus N11 product metadata remains unresolved. |
 | 4 | Safe root method and recovery | Blocked: boot chain, signing, partitions, calibration preservation and recovery are unknown; no root method or flashable image is established. |
 | 5 | Management software and USSD integration | USSD v2 integrated into FastAPI; mock-first API, session ownership, Origin/Host checks, request framing/size limits, rate limiting and audit logging implemented and tested. Real serial path remains disabled. |
 | 6 | MTN/Airtel/Glo/T2 compatibility | Independent operator acceptance matrix defined; all live operator tests pending because modem access and recovery are not qualified. |
@@ -70,3 +70,14 @@ The qualification branch is a software/source preview, not a firmware release. I
 ## Current release decision
 
 **Engineering source preview only. Not flashable. Persistent root not established. Do not flash.** Preserve the SIM-unlock state, IMEI, calibration data, NVRAM, bootloader and current working firmware.
+
+
+## Phase 3 update — OEM package received and verified (2026-12-23)
+
+The uploaded `PBF3i_RF31_HKM0127_V002_2025-07-17-11-29-14.bin` is 7,544,832 bytes. Its computed SHA-256 is `5AD7A0E1EC0AD2BF9B7D5D2BC4549001B84DA18585491A4AA05113711B91BC8D`, an exact match for the historical recorded hash.
+
+Offline analysis identifies a vendor update package with `LOAD_TABLE_SIGN`, nine named `RW_CPZ_*` code regions plus `RW_CPZ_AREMAIN_`, multiple valid LZMA streams, web/config resources and RF/NVM/FOTA markers. Embedded configuration identifies product class `PBF3i_RF31_HKM0127_128Mb`, hardware `PBF3i_N11`, main chip `PXA1803`, model `LV01` and web UI `NZ_MIFI_WEB_V1.05.5.20`. Decompressed code strings include LTE/RRC, EMAC, NAS/EPS, SIM/USIM, Wi-Fi and RTOS references.
+
+A 32 KiB RF-related payload contains the label `Falcon_PBF3i_N10_XP5733-41_RFAPI_v5.53d_FEM_v5.45_RC11_20241114`. The N10 RFAPI label versus N11 product metadata is unresolved and is a hard hold point, not proof of incompatibility.
+
+This file is **not** a verified full-flash backup. Its embedded NVM/FOTA/updater markers do not prove complete device-specific calibration/NVRAM or bootloader coverage. No write or flash was attempted. See `hardware/qualification/board/pbf3i_n11/FIRMWARE_PACKAGE_ANALYSIS.md` and the updated stock recovery note.
