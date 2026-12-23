@@ -51,15 +51,13 @@ class TransportTests(unittest.TestCase):
         self.patch.stop()
 
     def test_cusd_before_final_ok_is_preserved(self):
-        self.fake.emit('+CUSD: 1,"Menu",15')
-        self.fake.emit("OK")
+        self.fake.on_write = ['+CUSD: 1,"Menu",15', "OK"]
         result = self.transport.command('AT+CUSD=1,"*123#",15', 1)
         self.assertIn('+CUSD: 1,"Menu",15', result)
         self.assertIn("OK", result)
 
     def test_cusd_after_ok_is_preserved(self):
-        self.fake.emit("OK")
-        self.fake.emit('+CUSD: 0,"Done",15')
+        self.fake.on_write = ["OK", '+CUSD: 0,"Done",15']
         result = self.transport.command('AT+CUSD=1,"*123#",15', 1)
         self.assertIn("OK", result)
         self.assertIn('+CUSD: 0,"Done",15', result)
