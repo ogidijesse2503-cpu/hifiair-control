@@ -1,32 +1,43 @@
-# Project roadmap
+# KOGIDI RANGER RF31 project roadmap
 
 ## Track A — repository and source quality
-- [x] Recover v0.1, USSD v2 and hardware research archives.
-- [x] Exclude compiled caches and firmware/device binaries from publication staging.
+- [x] Recover the v0.1 source prototype, USSD v2 component and hardware research scaffold.
+- [x] Exclude caches and vendor/device firmware binaries from public staging.
 - [x] Add project, contribution, security and hardware safety documentation.
-- [ ] Resolve project license and contributor terms.
-- [ ] Generate dependency lockfile and SBOM.
-- [ ] Establish required CI checks and protected main branch.
+- [x] Audit current branch, baseline commit and Actions results; retain main as the unchanged baseline.
+- [x] Integrate USSD v2 behind the FastAPI request boundary; add mock-first API tests.
+- [x] Add Origin/Host validation, request-size cap, rate limiting, browser-session ownership and privacy-preserving audit events.
+- [x] Add Python 3.10–3.12 CI test matrix and CycloneDX environment SBOM artifact generation.
+- [ ] Resolve project source provenance, license and contributor terms with the owner.
+- [ ] Generate, pin, review and commit a complete dependency lockfile; review SBOM licenses and vulnerabilities.
+- [ ] Configure branch protection / required checks (not available through the current integration permission).
 
 ## Track B — hardware qualification
+- [x] Refresh read-only router IP, HTTP and TCP-port evidence.
+- [x] Create a fact/hypothesis/unknown evidence matrix.
 - [ ] Confirm exact PCB revision and component population.
 - [ ] Identify RAM and flash part numbers and geometry using read-only evidence.
 - [ ] Obtain and independently verify a complete stock backup.
-- [ ] Establish boot chain, partition map, image format and recovery mode.
+- [ ] Establish boot chain, partition map, image format, signature policy and recovery mode.
 - [ ] Identify Wi-Fi chipset, bus, driver, firmware and calibration handling.
-- [ ] Map internal modem-control channel and verify AT+CUSD support.
+- [ ] Map the internal modem-control channel without interrupting the current data connection.
+- [ ] Re-enumerate USB interfaces and identify COM5/COM6 functions without sending commands.
 
 ## Track C — software integration
-- [ ] Integrate USSD v2 controller into the FastAPI API with a verified modem adapter.
-- [ ] Add CSRF protection, robust Origin policy, rate limits, session ownership and audit events.
-- [ ] Add integration tests for API authentication and USSD session lifecycle.
-- [ ] Implement real network/Wi-Fi telemetry only after hardware interfaces are verified.
-- [ ] Build a real Buildroot br2-external tree and board support package.
+- [x] Integrate USSD v2 controller into FastAPI with a mock-first transport.
+- [x] Add same-origin Origin policy, host allowlist, body-size limit, rate limiting, session ownership and audit events.
+- [x] Add API authentication for serial mode and interactive USSD lifecycle tests.
+- [ ] Verify the physical modem interface before enabling serial mode.
+- [ ] Implement real network/Wi-Fi telemetry only after interfaces are verified.
+- [ ] Implement supported APN/band controls only after read/write semantics and rollback are established.
+- [ ] Build a real Buildroot br2-external tree and board support package after board evidence is complete.
 
-## Track D — production qualification
-- [ ] Reproducible offline build and SBOM.
+## Track D — operator and production qualification
+- [x] Define separate acceptance tests for MTN, Airtel, Glo and T2.
+- [ ] Run SIM registration, LTE attach, APN, stability, telemetry and USSD tests for each operator.
+- [ ] Reproducible offline board build and complete SBOM.
 - [ ] Structural inspection of generated image and signing requirements.
 - [ ] Recovery rehearsal on a separate recoverable test unit.
 - [ ] Staged installation, LTE/SIM/Wi-Fi/LAN regression tests and rollback.
 
-**No-go:** Do not create or flash a device image while hardware gates, verified backup or recovery remain blocked.
+**No-go:** no device image may be built for use or flashed while hardware gates, a verified stock backup or recovery remain blocked.
