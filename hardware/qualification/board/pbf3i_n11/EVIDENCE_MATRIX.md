@@ -38,3 +38,11 @@ ASR's official ASR1803 product information describes the chip family as Cat.4, w
 ### Caution on comparable USB layouts
 
 A Yuge ASR module FAQ documents one vendor's interface numbering for its CLM920 module family (interface 2 = DIAG, 3 = AT, 4 = Modem). That is not the HiFiAir PBF3i_N11 and must not be used to label COM5 or COM6. The current router enumerates MI_02 and MI_04 but the AT interface is not identified. Reference: https://iot.yuge-info.com/lib/exe/fetch.php?media=asr%3Acat4%3Adoc%3A%E4%B8%8A%E6%B5%B7%E5%9F%9F%E6%A0%BCasr%E6%A8%A1%E5%9D%97faq%E6%89%8B%E5%86%8C_v1.30.pdf.
+
+## Latest read-only recheck — 2026-12-23
+
+- Router HTTP GET to `http://192.168.1.1/`: status 200, 7,869 bytes, title `LTE Wireless Router`; TCP port 80 reachable.
+- USB RNDIS adapter was Up. Composite device VID_1286/PID_4E3D was present and healthy; MI_00 = RNDIS, MI_02 = COM5 and MI_04 = COM6. Neither COM port was opened.
+- Static JavaScript GET `/js/base.js`: status 200, 409,158 bytes. Static labels/identifiers include RSSI, RSRP, RSRQ, operator, network selection, APN, version and upgrade/backup terms. These are source-string observations only. No API route, form, upgrade, backup, or settings action was invoked.
+- Recursive Git tree inspection at commit `2e34c8edace6c4125bfb78d866d49eabcfa870d1` found no firmware payload extensions (.bin, .img, .ubi, .itb, .trx, .elf, .dtb); only the stock-firmware recovery status document matched firmware-related paths.
+- No modem command, configuration change, reset, reboot, firmware write, or flash operation occurred.
