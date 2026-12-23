@@ -96,6 +96,18 @@ class UssdController:
             self._active = False
             return lines
 
+    def consume_unsolicited(self, lines: list[str]) -> list[UssdResult]:
+        """Decode queued +CUSD notifications and reconcile session state."""
+        results: list[UssdResult] = []
+        with self._lock:
+            for line in lines:
+                if not line.startswith("+CUSD:"):
+                    continue
+                result = self._parse([line])
+                self._active = result.session_active
+                results.append(result)
+        return results
+
     @property
     def session_active(self) -> bool:
         with self._lock:
