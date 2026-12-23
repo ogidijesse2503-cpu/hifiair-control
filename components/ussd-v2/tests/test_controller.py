@@ -14,6 +14,16 @@ class FakeTransport:
         return self.responses.pop(0)
 
 class ControllerTests(unittest.TestCase):
+    def test_timeout_defaults_to_120_seconds(self):
+        controller = UssdController(FakeTransport([]))
+        self.assertEqual(controller._timeout, 120.0)
+
+    def test_timeout_must_be_bounded(self):
+        for value in (0, -1, 181, float("inf"), float("nan")):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    UssdController(FakeTransport([]), timeout=value)
+
     def test_start_and_reply(self):
         t = FakeTransport([
             ['+CUSD: 1,"1. Balance\\n2. Data",15', 'OK'],
