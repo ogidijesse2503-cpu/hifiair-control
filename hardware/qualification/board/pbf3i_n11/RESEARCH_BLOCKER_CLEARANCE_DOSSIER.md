@@ -111,21 +111,21 @@ NCC assignment sheets:
 - 2600 MHz: https://www.ncc.gov.ng/media/7369/view
 
 Engineering mapping:
-| NCC range | LTE band to qualify | Practical role |
-|---|---|---|
-| 700 MHz APT | B28 | Lower-frequency coverage/capacity where deployed |
-| 800 MHz digital dividend | B20 | Lower-frequency coverage where deployed |
-| 900 MHz | B8 | Broad-area coverage and refarming potential |
-| 1800 MHz | B3 | Important capacity/coverage layer |
-| 2600 MHz FDD | B7 | Higher-capacity layer where deployed |
-| 2600 MHz TDD | B38 | TDD layer where deployed |
+| NCC range | LTE band | UE uplink transmit | UE downlink receive | Duplex |
+|---|---|---:|---:|---|
+| 700 MHz APT | B28 | 703–748 MHz | 758–803 MHz | FDD |
+| 800 MHz digital dividend | B20 | 832–862 MHz | 791–821 MHz | FDD |
+| 900 MHz | B8 | 880–915 MHz | 925–960 MHz | FDD |
+| 1800 MHz | B3 | 1710–1785 MHz | 1805–1880 MHz | FDD |
+| 2600 MHz FDD | B7 | 2500–2570 MHz | 2620–2690 MHz | FDD |
+| 2600 MHz TDD | B38 | 2570–2620 MHz | 2570–2620 MHz | TDD |
 
-NCC sheets are allocation evidence, not proof that a specific Kano cell site is transmitting LTE on each band. Use the serving cell's reported EARFCN/band and repeat per operator SIM.
+Band numbers and exact operating ranges are defined by ETSI/3GPP TS 36.101 Release 17, Table 5.5-1: https://etsi.org/deliver/etsi_ts/136100_136199/136101/17.18.00_60/ts_136101v171800p.pdf. NCC sheets are allocation evidence, not proof that a specific Kano cell site is transmitting LTE on each band. Use the serving cell's reported EARFCN/band and repeat per operator SIM.
 
 MTN's 2025 audited statements record a three-year lease from T2 Mobile of 5 MHz FDD in 900 MHz and 15 MHz FDD in 1800 MHz, effective 1 October 2025, plus a national roaming agreement:
 https://doclib.ngxgroup.com/Financial_NewsDocs/MTN_Nigeria_-_2025_AFS.pdf
 
-Therefore, old static operator-to-band lists are unreliable. Record actual observed serving bands and operator identity during testing.
+Therefore, old static operator-to-band lists are unreliable. Record actual observed serving bands and operator identity during testing. For T2 SIM tests, record both the home PLMN and the serving PLMN/roaming state because the MTN–T2 national roaming agreement can make the serving radio network differ from the SIM's home operator.
 
 ### RF front-end risk
 
@@ -279,3 +279,16 @@ The current FastAPI application sets HIFIAIR_USSD_TIMEOUT to 25 seconds by defau
 - https://docs.rs-online.com/e814/0900766b8147dbbd.pdf
 
 Action: keep the timeout configurable, obtain the RF31 modem's own command manual, and test slow carrier responses. The UI/client/proxy timeout must be coordinated with the modem timeout. Do not automatically retry on timeout; report the session as uncertain until an explicit cancellation or terminal URC is observed.
+
+
+## 14. Serial transport code review — unsolicited response handling
+
+The current PySerialTransport resets the serial input buffer at the start of every command. This is acceptable only for a strictly synchronous request/response transport after stale input has been safely accounted for. It can discard late or network-initiated unsolicited result codes, including +CUSD indications, if they arrive between calls. The current controller is principally mobile-initiated; network-initiated USSD is not yet proven.
+
+Before real serial mode:
+- Replace blind input-buffer clearing with a persistent reader/URC dispatcher or a bounded stale-line drain that preserves recognized unsolicited results.
+- Add tests for +CUSD arriving before the command's final OK, after OK, after a timeout, while idle, and during cancellation.
+- Keep command/URC parsing serialized and never allow arbitrary AT input.
+- Verify the modem's actual URC behavior with its RF31-specific manual before connecting the live port.
+
+This is a software qualification issue only; no port was opened during this review.
