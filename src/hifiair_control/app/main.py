@@ -18,6 +18,7 @@ from pydantic import BaseModel, Field
 
 from hifiair_ussd import UssdController, UssdError
 from hifiair_ussd.transport import PySerialTransport
+from .qualification import router as qualification_router
 
 MODE = os.getenv("HIFIAIR_MODE", "mock").lower()
 TOKEN = os.getenv("HIFIAIR_API_TOKEN", "")
@@ -53,6 +54,7 @@ else:
 controller = UssdController(transport, timeout=float(os.getenv("HIFIAIR_USSD_TIMEOUT", "120")))
 app = FastAPI(title="HiFiAir Control", version="0.2.0", docs_url=None, redoc_url=None)
 WEB = Path(__file__).resolve().parent.parent / "web"
+app.include_router(qualification_router)
 logger = logging.getLogger("hifiair_control.audit")
 
 ALLOWED_HOSTS = {
