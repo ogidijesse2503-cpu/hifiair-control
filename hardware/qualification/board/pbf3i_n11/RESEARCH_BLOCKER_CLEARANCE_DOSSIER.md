@@ -374,3 +374,21 @@ For the user's four target MNOs:
 The official HKM page makes baseline all-operator operation technically plausible because NCC's 900 MHz, 1800 MHz and 2.1 GHz allocation sheets list MTN, Airtel, Glo and 9mobile/T2. This does not prove a local LTE deployment on each band. The next test must capture RAT + EARFCN + serving PLMN for every SIM at the actual location.
 
 The project should no longer spend effort trying to add B20/B28/B7/B38 in software unless the OEM proves that the specific N11 RF hardware actually supports them. A firmware band mask cannot create missing PA/FEM, filter, duplexer or antenna coverage.
+
+
+## 17. Official OEM / service contacts
+
+The HKM official website identifies PT Harapan Karunia Makmur as the company behind the HKM0127+ product:
+- Product page: https://hkm.co.id/product/detail/28
+- Official contact page: https://hkm.co.id/contact
+- Head office: +62 21 5031 6060
+- Service center: +62 21 6258 688
+- The official contact page also provides a web contact form.
+
+Indosat HiFi customer support is a secondary channel for the bundled product:
+- Phone: +62 21 3000 1515
+- Email: contact@hifi.co.id
+- WhatsApp: +62 815 9000 1515
+- https://ioh-hifi.com/privacy-policy/
+
+Recommended order: contact HKM first for the hardware test report, exact PCB revision and RF band matrix; contact Indosat HiFi second for the model-specific service/recovery route and whether the bundle has a regional firmware/hardware variant. Ask for documents, not a firmware update or remote reset. Do not provide IMEI, SIM identifiers or passwords in public messages.
