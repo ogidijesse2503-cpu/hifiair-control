@@ -217,6 +217,31 @@ def ussd_reply(body: ReplyRequest, request: Request, authorization: Optional[str
     logger.info("ussd operation=reply outcome=%s", "session_open" if result.session_active else "complete")
     return _pack(result)
 
+@app.get("/api/ussd/unsolicited")
+def ussd_unsolicited(request: Request, authorization: Optional[str] = Header(default=None)):
+    """Deliver late/network-initiated +CUSD notifications to the local dashboard."""
+    owner = _principal(request, authorization)
+    with _session_lock:
+        if _session_owner not in {None, owner}:
+            raise HTTPException(403, "This USSD session belongs to another browser session")
+        pending = transport.pending_unsolicited() if hasattr(transport, "pending_unsolicited") else []
+        results = controller.consume_unsolicited(pending)
+        if results:
+            logger.info("ussd operation=unsolicited outcome=received count=%d", len(results))
+        return {
+            "events": [
+                {
+                    "status": "reply_required" if item.session_active else "complete",
+                    "message": item.message,
+                    "dcs": item.dcs,
+                    "session_active": item.session_active,
+                }
+                for item in results
+            ],
+            "session_active": controller.session_active,
+        }
+
+
 @app.post("/api/ussd/cancel")
 def ussd_cancel(request: Request, authorization: Optional[str] = Header(default=None)):
     global _session_owner
