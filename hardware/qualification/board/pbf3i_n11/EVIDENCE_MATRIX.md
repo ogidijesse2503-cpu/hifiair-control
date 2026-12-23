@@ -74,3 +74,13 @@ Detailed offline findings and component offsets: `FIRMWARE_PACKAGE_ANALYSIS.md`.
 | Nigerian LTE band plan | NCC assignment sheets cover 700/800/900/1800/2600 MHz and include nationwide state rows | Regulator assignment data | High for listed assignments; not a live site-band scan | Measure actual EARFCN/band by SIM in Kano and other test locations |
 | USSD protocol | ETSI TS 27.007 Release 18 clause 7.15 defines +CUSD command/status/session behavior | Standards reference | High for protocol contract | Verify target modem implementation and actual AT port |
 | Full-flash readback risk | Quectel support says readback/factory NV export is unsupported for its separate ASR1803 EC200A module | Vendor support statement for another product only | High for that product; low transferability to RF31 | Obtain RF31-specific OEM recovery/readback answer |
+
+
+## HKM0127+ radio certificate — 2026-12-23
+
+| Item | Evidence / source | Classification | Confidence | Remaining work |
+|---|---|---|---|---|
+| HKM0127+ certified radio frequencies | Indonesian government certificate 110089/DJID/2025 for HKM0127+ lists B5, B8, B3, B1, B40 frequency ranges and 2.4 GHz WLAN | Regulatory model-level evidence | High for the certificate record; uncertain mapping to exact PBF3i_N11 PCB | Obtain accredited test report and OEM confirmation that this certificate covers the exact N11 hardware revision |
+| Nigerian band overlap | Certificate's B3/B8 overlap NCC's nationwide 1800/900 assignments; B20/B28/B7/B38 are not listed in certificate | Cross-source engineering inference | Moderate; model/revision linkage still unverified | Ask OEM for complete RF band matrix; measure actual EARFCN per operator SIM |
+| “LTE 800” label in certificate | Listed UL 824–849 / DL 869–894 MHz maps to 3GPP LTE B5, not B20 | Standards-based mapping | High | Do not confuse with NCC's 800 MHz B20 allocation |
+| LTE 2100 / B1 and B40 | Certificate lists 1920–1980 / 2110–2170 MHz B1 and 2300–2400 MHz B40 | Regulatory model-level evidence | High for certificate; local operator deployment unknown | Test only if local network advertises/serves those bands |
