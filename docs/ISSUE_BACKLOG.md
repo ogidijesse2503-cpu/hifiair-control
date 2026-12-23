@@ -16,3 +16,6 @@ All hardware tasks remain read-only until a verified backup and recovery path ex
 | Board evidence matrix and confidence rubric | Complete | Direct observations, vendor-family statements, hypotheses and unknowns are separated. |
 
 Do not ask contributors to upload OEM firmware, full flash dumps, bootloader blobs, calibration/NVRAM, IMEI/SIM identifiers or credentials.
+
+
+| USSD response timeout | Open | Current FastAPI default is 25 seconds. Related Quectel EC20 documentation allows up to 120 seconds depending on network; obtain RF31-specific modem guidance, coordinate API/UI timeout and test slow responses without automatic retries. |
