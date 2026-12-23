@@ -94,3 +94,16 @@ NCC frequency assignment sheets cover 700, 800, 900, 1800 and 2600 MHz; the offi
 The ETSI/3GPP TS 27.007 Release 18 clause 7.15 defines the +CUSD USSD command and session status behavior. The repository must test DCS/character-set handling and allow sufficient time for network response before enabling a real modem transport. Reference: https://www.etsi.org/deliver/etsi_ts/127000_127099/127007/18.07.00_60/ts_127007v180700p.pdf.
 
 A detailed research and evidence plan has been added at hardware/qualification/board/pbf3i_n11/RESEARCH_BLOCKER_CLEARANCE_DOSSIER.md. It separates remotely researchable facts from evidence that requires board photos, OEM documentation or controlled operator tests.
+
+
+## Research update — HKM0127+ manufacturer band specification
+
+HKM's official product page for HKM0127+ lists ASR1803, LTE Cat.4, FDD LTE bands 1/3/5/8 and TDD band 40:
+https://hkm.co.id/product/detail/28
+
+The Indonesian government certificate 110089/DJID/2025 independently lists matching frequency ranges:
+https://sertifikasi.postel.go.id/sertifikat/104221
+
+This model-level specification aligns with the recovered package's HKM0127 / PXA1803 / PBF3i_N11 metadata, but the exact PCB revision and serial applicability still need OEM confirmation. The target operator qualification should prioritize B3 and B8 for MTN, Airtel, Glo and T2, then B1 where the serving RAT is LTE, and B40 where locally deployed. B20/B28/B7/B38 are not in HKM's published HKM0127+ band list and must not be promised without revision-specific OEM evidence.
+
+The research dossier includes the official HKM contact page and the complete remaining evidence checklist.
