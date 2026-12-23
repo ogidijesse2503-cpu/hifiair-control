@@ -21,7 +21,7 @@
 - [ ] Establish boot chain, partition map, image format, signature policy and recovery mode.
 - [ ] Identify Wi-Fi chipset, bus, driver, firmware and calibration handling.
 - [ ] Map the internal modem-control channel without interrupting the current data connection.
-- [ ] Re-enumerate USB interfaces and identify COM5/COM6 functions without sending commands.
+- [x] Re-enumerate USB composite-device interfaces and record COM5/COM6 descriptors without sending commands; function mapping remains unknown.
 
 ## Track C — software integration
 - [x] Integrate USSD v2 controller into FastAPI with a mock-first transport.
