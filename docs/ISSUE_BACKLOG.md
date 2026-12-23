@@ -19,3 +19,6 @@ Do not ask contributors to upload OEM firmware, full flash dumps, bootloader blo
 
 
 | USSD response timeout | Open | Current FastAPI default is 25 seconds. Related Quectel EC20 documentation allows up to 120 seconds depending on network; obtain RF31-specific modem guidance, coordinate API/UI timeout and test slow responses without automatic retries. |
+
+
+| Preserve unsolicited modem result codes | Open | PySerialTransport currently resets the input buffer before each command; replace blind clearing with a persistent URC reader/dispatcher and test +CUSD arriving before/after OK, after timeout, while idle and during cancellation. Keep live serial mode disabled until RF31 AT behavior is documented. |
