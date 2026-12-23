@@ -292,3 +292,41 @@ Before real serial mode:
 - Verify the modem's actual URC behavior with its RF31-specific manual before connecting the live port.
 
 This is a software qualification issue only; no port was opened during this review.
+
+### Model-level regulatory evidence — important qualification caveat
+
+A government-issued Indonesian radio-equipment certificate was found for brand HKM, model HKM0127+, certificate 110089/DJID/2025, issued 9 May 2025. The certificate's listed operating frequencies are:
+- LTE 800 label: UE transmit 824–849 MHz, receive 869–894 MHz.
+- LTE 900: transmit 880–915 MHz, receive 925–960 MHz.
+- LTE 1800: transmit 1710–1785 MHz, receive 1805–1880 MHz.
+- LTE 2100: transmit 1920–1980 MHz, receive 2110–2170 MHz.
+- LTE Band 40: 2300–2400 MHz TDD.
+- WLAN 2.4 GHz: 2400–2483.5 MHz.
+
+Primary certificate record:
+https://sertifikasi.postel.go.id/sertifikat/104221
+
+Important band mapping using ETSI/3GPP TS 36.101 Table 5.5-1:
+- 824–849 / 869–894 MHz is LTE Band 5 (B5), despite the certificate's generic “LTE 800” label. It is not LTE B20.
+- 880–915 / 925–960 MHz is B8.
+- 1710–1785 / 1805–1880 MHz is B3.
+- 1920–1980 / 2110–2170 MHz is B1.
+- 2300–2400 MHz TDD is B40.
+
+ETSI reference:
+https://etsi.org/deliver/etsi_ts/136100_136199/136101/17.18.00_60/ts_136101v171800p.pdf
+
+This certificate is a significant model-level lead because the commercial model HKM0127+ matches the router's HKM0127 family, but it does not explicitly identify the PBF3i_N11 PCB revision or serial range. We therefore do not yet treat the list as a definitive RF capability statement for this exact board. Obtain the underlying accredited radio test report and OEM confirmation that the certified model variant is the same hardware revision as this PBF3i_N11.
+
+### Consequence for the Nigerian operator plan
+
+NCC's current assignment sheets show the common Nigerian MNO spectrum families in 700/B28, 800/B20, 900/B8, 1800/B3 and 2600/B7/B38. The HKM0127+ certificate list overlaps clearly with B8 and B3, and also lists B1 and B40. It does not list B20, B28, B7 or B38. This is not proof that the router lacks those bands, but it is a serious verification gap. In particular, do not mistake certificate “LTE 800” (B5) for the NCC 800 MHz allocation (B20).
+
+The immediate qualification priority should be:
+1. Confirm B3 and B8 support on the exact PBF3i_N11, because these are the strongest overlap between the certificate and common MNO allocations.
+2. Ask the OEM whether B20, B28, B7 and B38 are also supported on this exact board, and request the accredited RF test report / band matrix.
+3. Check B1 and B40 only where the local operator actually deploys them; do not assume they are the primary MTN/Airtel/Glo/T2 LTE layers.
+4. During live tests, record serving EARFCN and band for each SIM. A SIM registering on B3/B8 is evidence of compatibility on that band only, not on every Nigerian band.
+5. Do not change band locks or RF configuration on the production router to force a test before a recovery route exists.
+
+This new certificate evidence narrows the likely all-operator strategy: reliable B3/B8 operation may be sufficient for baseline LTE attachment across operators where those layers are active, while additional low-band/high-capacity coverage depends on whether the N11 hardware truly supports the missing NCC bands.
