@@ -112,13 +112,14 @@ async def request_boundary(request: Request, call_next):
 
     if request.method in {"POST", "PUT", "PATCH", "DELETE"} and request.url.path.startswith("/api/"):
         length = request.headers.get("content-length")
-        if not length:
+        if request.method in {"POST", "PUT", "PATCH"} and not length:
             return JSONResponse({"detail": "Content-Length is required for API writes"}, status_code=411)
-        try:
-            if int(length) > BODY_LIMIT:
-                return JSONResponse({"detail": "Request body is too large"}, status_code=413)
-        except ValueError:
-            return JSONResponse({"detail": "Invalid content length"}, status_code=400)
+        if length:
+            try:
+                if int(length) > BODY_LIMIT:
+                    return JSONResponse({"detail": "Request body is too large"}, status_code=413)
+            except ValueError:
+                return JSONResponse({"detail": "Invalid content length"}, status_code=400)
         origin = request.headers.get("origin")
         if not origin:
             return JSONResponse({"detail": "Origin header is required"}, status_code=403)
