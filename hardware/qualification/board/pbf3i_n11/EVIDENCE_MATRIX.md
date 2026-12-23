@@ -12,7 +12,8 @@ Last reviewed: 2026-12-23. This matrix separates direct observations, repository
 | Platform | ASR1803 / PXA1803 family identification in recovered context | Repository-recorded evidence | High at family level | Exact silicon stepping/package and PCB population unverified |
 | Modem | ASR / Nezha_MIFI revision 1.057.072 recorded in recovered context | Repository-recorded evidence | Medium-high | Obtain direct read-only device evidence |
 | Cellular capability | ASR's official ASR1803 product page describes a Cat.4 baseband/RF platform; project device context reports LTE Cat.4 | Vendor statement + repository evidence | High for ASR1803 family; not a full device test | Verify modem capability report if safely exposed |
-| USB composite device | PLM PnP enumeration on 2026-12-23: VID 1286 / PID 4E3D, device status OK; MI_00 is Remote NDIS, MI_02 is USB Serial Device COM5, MI_04 is USB Serial Device COM6 | Direct observation | High for USB interface descriptors | Identify functions only through read-only evidence; do not open serial ports or transmit bytes |
+| USB composite device | PLM PnP enumeration on 2026-12-23: VID 1286 / PID 4E3D, device status OK; MI_00 is Remote NDIS, MI_02 is USB Serial Device COM5, MI_04 is USB Serial Device COM6 | Direct observation | High for USB interface descriptors | Do not open serial ports or transmit bytes |
+| Comparable ASR USB layout | Yuge's ASR module FAQ (v1.30) gives a port map for its CLM920 family: interface 0 RNDIS, 1 CDC-DATA, 2 DIAG, 3 AT, 4 Modem; the document identifies CLM920_JC3/JD3 as ASR1803S and CLM920_AC3 as ASR1802S | Vendor-family reference for other modules; not target-device evidence | Low for relevance to this router | Do not map COM5/COM6 by analogy; target firmware, driver and USB descriptors must independently confirm the function |
 | Internal modem AT path | No verified endpoint; tested router TCP ports do not expose a known AT console | Unknown | None | Identify with read-only driver/USB descriptor evidence |
 | Wi-Fi chipset / bus | Not established | Unknown | None | Identify exact chip, bus, driver, firmware and calibration dependency |
 | RAM / flash | Part numbers and geometry not established | Unknown | None | Read-only chip/boot log evidence; no probing writes |
@@ -32,3 +33,8 @@ Last reviewed: 2026-12-23. This matrix separates direct observations, repository
 ## Vendor-family reference
 
 ASR's official ASR1803 product information describes the chip family as Cat.4, with an integrated RF/baseband design, Cortex-A7 application processor, Linux/RTOS support and QSPI NOR/NAND boot options. These are vendor statements about the ASR1803 family, not proof that this router uses a particular memory part, boot configuration, kernel, partition map or board revision. Reference: https://www.asrmicro.com/en/goods/proinfo/10.html and https://www.asrmicro.com/en/goods/proinfo/44.html.
+
+
+### Caution on comparable USB layouts
+
+A Yuge ASR module FAQ documents one vendor's interface numbering for its CLM920 module family (interface 2 = DIAG, 3 = AT, 4 = Modem). That is not the HiFiAir PBF3i_N11 and must not be used to label COM5 or COM6. The current router enumerates MI_02 and MI_04 but the AT interface is not identified. Reference: https://iot.yuge-info.com/lib/exe/fetch.php?media=asr%3Acat4%3Adoc%3A%E4%B8%8A%E6%B5%B7%E5%9F%9F%E6%A0%BCasr%E6%A8%A1%E5%9D%97faq%E6%89%8B%E5%86%8C_v1.30.pdf.
