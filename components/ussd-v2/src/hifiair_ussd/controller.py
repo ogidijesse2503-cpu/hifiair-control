@@ -1,6 +1,7 @@
 """Conservative USSD session controller for a verified AT+CUSD-capable modem."""
 from __future__ import annotations
 from dataclasses import dataclass
+import math
 import re
 import threading
 from typing import Optional
@@ -8,11 +9,13 @@ from .codec import decode_ussd_message
 from .transport import AtTransport
 
 _CODE = re.compile(r"^[*#][0-9*#]{1,40}#$")
-_REPLY = re.compile(r'^\+CUSD:\s*(\d)(?:,\s*"((?:[^"\\]|\\.)*)"(?:,\s*(\d+))?)?')
+_REPLY = re.compile(r'^\+CUSD:\s*(\d)(?:,\s*"((?:[^"\\]|\\.)*)"(?:(?:,\s*(\d+))?)?)?')
 _MENU_REPLY = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 .,+-]{0,39}$")
+
 
 class UssdError(RuntimeError):
     pass
+
 
 @dataclass(frozen=True)
 class UssdResult:
@@ -22,9 +25,13 @@ class UssdResult:
     session_active: bool = False
     raw_message: str = ""
 
+
 class UssdController:
     """Owns one USSD session; all AT access is serialized."""
-    def __init__(self, transport: AtTransport, timeout: float = 30.0):
+
+    def __init__(self, transport: AtTransport, timeout: float = 120.0):
+        if not math.isfinite(timeout) or not 1.0 <= timeout <= 180.0:
+            raise ValueError("USSD timeout must be between 1 and 180 seconds")
         self._transport = transport
         self._timeout = timeout
         self._lock = threading.Lock()
@@ -43,7 +50,7 @@ class UssdController:
             match = _REPLY.search(line)
             if match:
                 status = int(match.group(1))
-                raw = (match.group(2) or "").replace('\\"', '"').replace('\\\\', '\\')
+                raw = (match.group(2) or "").replace('\\\"', '"').replace('\\\\', '\\')
                 dcs = int(match.group(3)) if match.group(3) else None
                 message = decode_ussd_message(raw, dcs)
                 return UssdResult(status, message, dcs, status == 1, raw)
