@@ -11,7 +11,7 @@ Base commit: 9f201f82a646da49b5bc875ba3c9331576bfc737
 |---|---|---|
 | 1 | Repository audit, baseline, CI and source quality | Baseline audited; secure API, tests, Python 3.10–3.12 CI and CycloneDX SBOM generation implemented on an isolated branch. GitHub Actions run 51235061302 passed compilation, both test suites, SBOM generation and artifact upload on all three Python versions. |
 | 2 | Read-only hardware identification | Router IP/HTTP and USB descriptors refreshed; static web asset retrieved read-only; exact PCB, RAM/flash, Wi-Fi and AT function remain incomplete. |
-| 3 | Stock firmware recovery and offline analysis | Exact OEM update package now recovered and SHA-256 verified; vendor header, CP code regions, LZMA payloads and embedded N11/PXA1803 metadata analyzed offline. It is an update package, not a complete full-flash backup; N10-labelled RFAPI versus N11 product metadata remains unresolved. |
+| 3 | Stock firmware recovery and offline analysis | Exact OEM update package now recovered and SHA-256 verified; vendor header, CP code regions, LZMA payloads and embedded N11/PXA1803 metadata analyzed offline. It is an update package, not a complete full-flash backup; Owner reports the N10-labelled RFAPI/FEM profile is currently running on this N11; operational compatibility is accepted for this current configuration. Board-wide equivalence and all-band calibration remain unverified. |
 | 4 | Safe root method and recovery | Blocked: boot chain, signing, partitions, calibration preservation and recovery are unknown; no root method or flashable image is established. |
 | 5 | Management software and USSD integration | USSD v2 integrated into FastAPI; mock-first API, session ownership, Origin/Host checks, request framing/size limits, rate limiting and audit logging implemented and tested. Real serial path remains disabled. |
 | 6 | MTN/Airtel/Glo/T2 compatibility | Independent operator acceptance matrix defined; all live operator tests pending because modem access and recovery are not qualified. |
@@ -78,6 +78,19 @@ The uploaded `PBF3i_RF31_HKM0127_V002_2025-07-17-11-29-14.bin` is 7,544,832 byte
 
 Offline analysis identifies a vendor update package with `LOAD_TABLE_SIGN`, nine named `RW_CPZ_*` code regions plus `RW_CPZ_AREMAIN_`, multiple valid LZMA streams, web/config resources and RF/NVM/FOTA markers. Embedded configuration identifies product class `PBF3i_RF31_HKM0127_128Mb`, hardware `PBF3i_N11`, main chip `PXA1803`, model `LV01` and web UI `NZ_MIFI_WEB_V1.05.5.20`. Decompressed code strings include LTE/RRC, EMAC, NAS/EPS, SIM/USIM, Wi-Fi and RTOS references.
 
-A 32 KiB RF-related payload contains the label `Falcon_PBF3i_N10_XP5733-41_RFAPI_v5.53d_FEM_v5.45_RC11_20241114`. The N10 RFAPI label versus N11 product metadata is unresolved and is a hard hold point, not proof of incompatibility.
+A 32 KiB RF-related payload contains the label `Falcon_PBF3i_N10_XP5733-41_RFAPI_v5.53d_FEM_v5.45_RC11_20241114`. The owner has clarified that this N10 RFAPI/FEM package is currently running on the N11. Classify as operationally compatible for this exact current configuration based on owner-reported runtime evidence; preserve the profile unchanged. This does not prove PCB equivalence, calibration correctness on every band, or compatibility with modified firmware.
 
 This file is **not** a verified full-flash backup. Its embedded NVM/FOTA/updater markers do not prove complete device-specific calibration/NVRAM or bootloader coverage. No write or flash was attempted. See `hardware/qualification/board/pbf3i_n11/FIRMWARE_PACKAGE_ANALYSIS.md` and the updated stock recovery note.
+
+
+## Research addendum — 2026-12-23
+
+ASR's official ASR1803 product information describes RF/RAM integration and support for QSPI NOR/NAND flash. Exact N11 external flash part, density and geometry remain unknown; separate RAM package presence must not be assumed. References: https://www.asrmicro.com/en/goods/proinfo/10.html and https://www.asrmicro.com/en/goods/proinfo/44.html.
+
+A Quectel support response for a different ASR1803 EC200A-EU module states that its supported SWDownloader/QFlash path does not provide full flash readback and factory RF calibration/NV is not host-readable. This is not an RF31-specific ruling, but makes an OEM answer essential: https://forums.quectel.com/t/ec200a-eu-asr1803-how-to-perform-a-full-spi-nor-flash-backup-using-swdownloader-wtptp/63207.
+
+NCC frequency assignment sheets cover 700, 800, 900, 1800 and 2600 MHz; the official index and sheets are recorded in hardware/qualification/board/pbf3i_n11/RESEARCH_BLOCKER_CLEARANCE_DOSSIER.md. These allocations do not prove the LTE band used by a particular Kano cell site. MTN's 2025 audited report records a 5 MHz 900 MHz and 15 MHz 1800 MHz spectrum lease from T2, effective 1 October 2025, and a national roaming agreement. Operator-to-band assumptions must be measured per SIM and location.
+
+The ETSI/3GPP TS 27.007 Release 18 clause 7.15 defines the +CUSD USSD command and session status behavior. The repository must test DCS/character-set handling and allow sufficient time for network response before enabling a real modem transport. Reference: https://www.etsi.org/deliver/etsi_ts/127000_127099/127007/18.07.00_60/ts_127007v180700p.pdf.
+
+A detailed research and evidence plan has been added at hardware/qualification/board/pbf3i_n11/RESEARCH_BLOCKER_CLEARANCE_DOSSIER.md. It separates remotely researchable facts from evidence that requires board photos, OEM documentation or controlled operator tests.
