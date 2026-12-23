@@ -28,6 +28,9 @@
 - [x] Add same-origin Origin policy, host allowlist, body-size limit, rate limiting, session ownership and audit events.
 - [x] Add API authentication for serial mode and interactive USSD lifecycle tests.
 - [ ] Verify the physical modem interface before enabling serial mode.
+- [x] Add local APN reference profiles with validation; profiles never apply settings to the router.
+- [x] Add manual operator diagnostic capture and CSV export for home/serving PLMN, RAT, EARFCN, band, signal and outcome evidence.
+- [x] Increase USSD response timeout to a configurable 120-second default and preserve asynchronous +CUSD indications in the serial transport.
 - [ ] Implement real network/Wi-Fi telemetry only after interfaces are verified.
 - [ ] Implement supported APN/band controls only after read/write semantics and rollback are established.
 - [ ] Build a real Buildroot br2-external tree and board support package after board evidence is complete.
