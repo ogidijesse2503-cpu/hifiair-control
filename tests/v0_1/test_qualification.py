@@ -95,6 +95,10 @@ class QualificationApiTests(unittest.TestCase):
         records = self.client.get("/api/diagnostics").json()["records"]
         self.assertIn("[redacted-id]", records[0]["notes"])
         self.assertNotIn("123456789012345", records[0]["notes"])
+        formula = self.post("/api/diagnostics", {
+            "operator": "MTN", "notes": "=HYPERLINK(\\\"https://bad\\\")"
+        })
+        self.assertEqual(formula.status_code, 200)
         export = self.client.get("/api/diagnostics/export.csv")
         self.assertNotIn("123456789012345", export.text)
         self.assertIn("'=HYPERLINK", export.text)
