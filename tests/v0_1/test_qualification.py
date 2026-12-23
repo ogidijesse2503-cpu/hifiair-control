@@ -74,6 +74,31 @@ class QualificationApiTests(unittest.TestCase):
         })
         self.assertEqual(response.status_code, 422)
 
+    def test_profile_can_be_deleted_without_request_body(self):
+        created = self.post("/api/apn/profiles", {
+            "operator": "Airtel", "label": "Temporary", "apn": "example.apn"
+        })
+        profile_id = created.json()["id"]
+        response = self.client.delete(
+            "/api/apn/profiles/" + profile_id,
+            headers={"Origin": "http://127.0.0.1"},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.json()["deleted"])
+
+    def test_diagnostic_notes_redact_device_identifiers_and_csv_formulas(self):
+        response = self.post("/api/diagnostics", {
+            "operator": "MTN",
+            "notes": "IMEI: 123456789012345 and =HYPERLINK(\\\"https://bad\\\")",
+        })
+        self.assertEqual(response.status_code, 200)
+        records = self.client.get("/api/diagnostics").json()["records"]
+        self.assertIn("[redacted-id]", records[0]["notes"])
+        self.assertNotIn("123456789012345", records[0]["notes"])
+        export = self.client.get("/api/diagnostics/export.csv")
+        self.assertNotIn("123456789012345", export.text)
+        self.assertIn("'=HYPERLINK", export.text)
+
     def test_local_api_requires_dashboard_session(self):
         other = TestClient(main.app, base_url="http://127.0.0.1")
         response = other.get("/api/apn/profiles")
