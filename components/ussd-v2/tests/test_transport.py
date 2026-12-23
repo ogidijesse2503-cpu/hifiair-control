@@ -14,6 +14,7 @@ class FakeSerial:
         self.writes = []
         self.closed = False
         self.reset_called = False
+        self.on_write = []
 
     def readline(self):
         try:
@@ -23,6 +24,9 @@ class FakeSerial:
 
     def write(self, data):
         self.writes.append(data)
+        for line in self.on_write:
+            self.emit(line)
+        self.on_write = []
 
     def flush(self):
         pass
