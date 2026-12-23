@@ -13,6 +13,7 @@ class ApiBoundaryTests(unittest.TestCase):
         if hasattr(main.transport, "active"):
             main.transport.active = False
         main._session_owner = None
+        main._rate_events.clear()
         self.client = TestClient(main.app, base_url="http://127.0.0.1")
         self.client.get("/")
 
@@ -25,6 +26,11 @@ class ApiBoundaryTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["mode"], "mock")
         self.assertFalse(response.json()["firmware_flashable"])
+
+    def test_dashboard_session_cookie_survives_refresh(self):
+        first = self.client.cookies.get("hifiair_session")
+        self.client.get("/")
+        self.assertEqual(self.client.cookies.get("hifiair_session"), first)
 
     def test_mock_ussd_is_interactive_but_never_contacts_carrier(self):
         start = self.post("/api/ussd/send", {"code": "*123#"})
@@ -67,6 +73,26 @@ class ApiBoundaryTests(unittest.TestCase):
             headers={"Origin": "http://127.0.0.1", "Content-Type": "application/json"},
         )
         self.assertEqual(response.status_code, 413)
+
+    def test_chunked_api_write_without_content_length_is_rejected(self):
+        chunks = iter([b'{"code":"*123#"}'])
+        response = self.client.post(
+            "/api/ussd/send",
+            content=chunks,
+            headers={"Origin": "http://127.0.0.1", "Content-Type": "application/json"},
+        )
+        self.assertEqual(response.status_code, 411)
+
+    def test_rate_limit_is_enforced(self):
+        old_limit = main.RATE_LIMIT
+        try:
+            main.RATE_LIMIT = 1
+            first = self.post("/api/ussd/send", {"code": "*123#"})
+            self.assertEqual(first.status_code, 200)
+            second = self.post("/api/ussd/cancel")
+            self.assertEqual(second.status_code, 429)
+        finally:
+            main.RATE_LIMIT = old_limit
 
 if __name__ == "__main__":
     unittest.main()
