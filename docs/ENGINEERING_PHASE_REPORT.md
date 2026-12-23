@@ -43,7 +43,7 @@ ASR's official product pages describe the ASR1803 family as Cat.4 and mention Co
 
 ## Phase 3 — stock firmware recovery
 
-The exact historical sample filename, reported size and SHA-256 are recorded in hardware/qualification/STOCK_FIRMWARE_RECOVERY.md. A recursive Git tree inspection of the current qualification commit found no .bin, .img, .ubi, .itb, .trx, .elf or .dtb firmware/build payload; only the recovery-status document matched firmware-related paths. The exact binary was also not found in the accessible Library search. The reported hash was not independently recomputed. A sample update file is not a substitute for a full stock backup. No image extraction, repacking or writing was performed.
+The exact historical sample filename, reported size and SHA-256 are recorded in hardware/qualification/STOCK_FIRMWARE_RECOVERY.md. A recursive Git tree inspection of the current qualification commit found no .bin, .img, .ubi, .itb, .trx, .elf or .dtb firmware/build payload; only the recovery-status document matched firmware-related paths. This earlier repository-tree check preceded the later user upload of the exact OEM update package. The uploaded package was subsequently re-read, measured and SHA-256 verified in the 2026-12-23 Phase 3 update below. It remains an update package, not a complete full-flash backup. No image repacking or device writing was performed.
 
 ## Phase 4 — safe root method and recovery
 
@@ -107,3 +107,12 @@ https://sertifikasi.postel.go.id/sertifikat/104221
 This model-level specification aligns with the recovered package's HKM0127 / PXA1803 / PBF3i_N11 metadata, but the exact PCB revision and serial applicability still need OEM confirmation. The target operator qualification should prioritize B3 and B8 for MTN, Airtel, Glo and T2, then B1 where the serving RAT is LTE, and B40 where locally deployed. B20/B28/B7/B38 are not in HKM's published HKM0127+ band list and must not be promised without revision-specific OEM evidence.
 
 The research dossier includes the official HKM contact page and the complete remaining evidence checklist.
+
+
+## Software follow-up — safe Track A implementation
+
+- Replaced serial input-buffer clearing with a dedicated reader thread and serialized command writes. `+CUSD` URCs arriving before or after `OK`, while idle, or after a command timeout are retained rather than silently discarded. Simulated serial tests cover these orderings. This is software-level behavior only; the RF31 COM port has not been opened and no live modem validation has occurred.
+- USSD controller timeout is configurable using `HIFIAIR_USSD_TIMEOUT`, defaults to 120 seconds and is bounded to 1–180 seconds. The health endpoint reports the configured timeout. No automatic retries were added.
+- Added a local APN reference library for user-entered operator profiles. The UI explicitly states that profiles are not applied to the router; no APN credentials or guessed operator defaults are included.
+- Added manual operator diagnostics for home PLMN, serving PLMN, RAT, EARFCN, band, RSRP, RSRQ, SINR, APN and data/USSD outcomes, plus CSV export. Device identifiers and credentials are not requested.
+- Added unit/API tests for these features. A new CI run is required to verify the complete latest branch tip before merge.
