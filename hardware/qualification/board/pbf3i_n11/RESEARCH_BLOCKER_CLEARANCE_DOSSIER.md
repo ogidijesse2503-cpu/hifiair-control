@@ -330,3 +330,18 @@ The immediate qualification priority should be:
 5. Do not change band locks or RF configuration on the production router to force a test before a recovery route exists.
 
 This new certificate evidence narrows the likely all-operator strategy: reliable B3/B8 operation may be sufficient for baseline LTE attachment across operators where those layers are active, while additional low-band/high-capacity coverage depends on whether the N11 hardware truly supports the missing NCC bands.
+
+
+## 15. NCC 2.1 GHz assignment — B1 is another candidate
+
+The NCC 2.1 GHz assignment sheet lists FDD frequency blocks spanning the LTE B1 pair (UE uplink 1920–1980 MHz, downlink 2110–2170 MHz) and names MTN, Globacom, 9mobile/T2 and Airtel among the operators, alongside other assignments:
+https://www.ncc.gov.ng/media/1068/view
+
+The HKM0127+ certificate also lists exactly the B1 pair. This is a stronger model-level overlap than the lower/upper band assumptions alone. However, spectrum assignment does not prove LTE deployment; 2100 MHz may be used for UMTS/3G in a given location. Record the actual RAT and EARFCN when testing each SIM.
+
+Updated baseline band priority for the four target operators:
+- B3 (1800 MHz) and B8 (900 MHz): first priority, because NCC lists all four target operators and the HKM0127+ certificate includes these ranges.
+- B1 (2100 MHz): second priority; both NCC assignments and certificate align, but confirm LTE rather than 3G on the local site.
+- B40 (2300 MHz): certificate lists it, but NCC's 2.3 GHz sheet primarily lists other broadband providers rather than the four MNOs; test only where a local cell is actually available.
+- B5 (824–849/869–894): appears in the HKM0127+ certificate but is not the same as NCC's 800 MHz B20 allocation.
+- B20/B28/B7/B38: still not shown on the certificate; OEM confirmation is needed before claiming support.
