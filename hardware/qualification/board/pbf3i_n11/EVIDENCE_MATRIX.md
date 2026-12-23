@@ -46,3 +46,20 @@ A Yuge ASR module FAQ documents one vendor's interface numbering for its CLM920 
 - Static JavaScript GET `/js/base.js`: status 200, 409,158 bytes. Static labels/identifiers include RSSI, RSRP, RSRQ, operator, network selection, APN, version and upgrade/backup terms. These are source-string observations only. No API route, form, upgrade, backup, or settings action was invoked.
 - Recursive Git tree inspection at commit `2e34c8edace6c4125bfb78d866d49eabcfa870d1` found no firmware payload extensions (.bin, .img, .ubi, .itb, .trx, .elf, .dtb); only the stock-firmware recovery status document matched firmware-related paths.
 - No modem command, configuration change, reset, reboot, firmware write, or flash operation occurred.
+
+
+## OEM firmware package evidence — 2026-12-23
+
+| Item | Evidence / source | Classification | Confidence | Remaining work |
+|---|---|---|---|---|
+| Uploaded OEM package integrity | Offline SHA-256 of 7,544,832-byte file exactly matches historical hash 5AD7A0E1EC0AD2BF9B7D5D2BC4549001B84DA18585491A4AA05113711B91BC8D | Direct file observation | High for byte integrity | Preserve original unchanged and private |
+| Product identity inside package | Embedded config: product class PBF3i_RF31_HKM0127_128Mb; hardware PBF3i_N11; main chip PXA1803; model LV01; web UI NZ_MIFI_WEB_V1.05.5.20 | Direct file observation | High for package metadata | Confirm against physical PCB revision and current router build |
+| Package structure | LOAD_TABLE_SIGN, nine RW_CPZ code-region labels plus RW_CPZ_AREMAIN_, multiple valid LZMA streams and web/config resources | Direct file observation | High for identified structure | Decode vendor-specific table semantics only with additional reliable documentation |
+| Modem software clues | Decompressed strings include LTE/RRC, EMAC, NAS/EPS and SIM/USIM references | Direct file observation | High that these strings exist | Do not infer source-level completeness or enabled features from strings alone |
+| Wi-Fi/system clues | Decompressed payloads include WLAN settings, RTOS and system configuration references | Direct file observation | High that these strings exist | Identify chipset, bus and driver from board/driver evidence |
+| RF profile label | 32 KiB payload contains Falcon_PBF3i_N10_XP5733-41_RFAPI_v5.53d_FEM_v5.45_RC11_20241114; product config says PBF3i_N11 | Direct file observation; compatibility unresolved | High for text; low for meaning | Verify RF/FEM component population and N10/N11 compatibility with vendor evidence |
+| NVM/FOTA markers | NVM_BEGIN/END, FOTA_PKG, UPDATER markers and TerminalProfile.nvm/SystemControl.nvm references | Direct file observation | High for markers | Does not prove complete unit-specific NVRAM/calibration or restorable backup |
+| Full-flash status | Package contains compressed update regions and padding; no complete physical partition map or full-flash backup established | Engineering conclusion | High that completeness is unproven | Obtain documented full stock backup and recovery path |
+| Flash/root authorization | No flash, reset, reboot, modem command or configuration write performed | Direct activity record | High | No-go until full backup, signature policy, partition map and recovery are verified |
+
+Detailed offline findings and component offsets: `FIRMWARE_PACKAGE_ANALYSIS.md`. The original firmware binary and decompressed payloads are not committed to the repository.
