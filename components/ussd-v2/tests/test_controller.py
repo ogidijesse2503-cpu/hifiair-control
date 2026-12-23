@@ -24,6 +24,15 @@ class ControllerTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     UssdController(FakeTransport([]), timeout=value)
 
+    def test_late_unsolicited_response_reconciles_session_state(self):
+        controller = UssdController(FakeTransport([]))
+        opened = controller.consume_unsolicited(['+CUSD: 1,"Delayed menu",15'])
+        self.assertEqual(opened[0].message, "Delayed menu")
+        self.assertTrue(controller.session_active)
+        closed = controller.consume_unsolicited(['+CUSD: 0,"Completed",15'])
+        self.assertFalse(closed[0].session_active)
+        self.assertFalse(controller.session_active)
+
     def test_start_and_reply(self):
         t = FakeTransport([
             ['+CUSD: 1,"1. Balance\\n2. Data",15', 'OK'],
