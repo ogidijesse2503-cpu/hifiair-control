@@ -9,9 +9,9 @@ Base commit: 9f201f82a646da49b5bc875ba3c9331576bfc737
 
 | Phase | Scope | Status |
 |---|---|---|
-| 1 | Repository audit, baseline, CI and source quality | Baseline audited; secure API, tests, Python 3.10–3.12 CI and CycloneDX SBOM generation implemented on an isolated branch. GitHub Actions run 51234898273 passed compilation, both test suites, SBOM generation and artifact upload on all three Python versions. |
-| 2 | Read-only hardware identification | Router IP/HTTP/port evidence and USB composite-device descriptors refreshed; exact PCB, RAM/flash, Wi-Fi and AT function remain incomplete. |
-| 3 | Stock firmware recovery and offline analysis | Blocked: exact binary not found in the repository or Library search; only historical filename/size/hash metadata exists. No complete backup. |
+| 1 | Repository audit, baseline, CI and source quality | Baseline audited; secure API, tests, Python 3.10–3.12 CI and CycloneDX SBOM generation implemented on an isolated branch. GitHub Actions run 51235061302 passed compilation, both test suites, SBOM generation and artifact upload on all three Python versions. |
+| 2 | Read-only hardware identification | Router IP/HTTP and USB descriptors refreshed; static web asset retrieved read-only; exact PCB, RAM/flash, Wi-Fi and AT function remain incomplete. |
+| 3 | Stock firmware recovery and offline analysis | Blocked: exact binary not found in repository tree or Library search; only historical filename/size/hash metadata exists. No complete backup. |
 | 4 | Safe root method and recovery | Blocked: boot chain, signing, partitions, calibration preservation and recovery are unknown; no root method or flashable image is established. |
 | 5 | Management software and USSD integration | USSD v2 integrated into FastAPI; mock-first API, session ownership, Origin/Host checks, request framing/size limits, rate limiting and audit logging implemented and tested. Real serial path remains disabled. |
 | 6 | MTN/Airtel/Glo/T2 compatibility | Independent operator acceptance matrix defined; all live operator tests pending because modem access and recovery are not qualified. |
@@ -21,24 +21,26 @@ Base commit: 9f201f82a646da49b5bc875ba3c9331576bfc737
 
 - Baseline commit: 9f201f82a646da49b5bc875ba3c9331576bfc737.
 - Baseline GitHub Actions run 49804792968 passed on Python 3.10, 3.11 and 3.12.
-- The new workflow compiles source, runs main/API and standalone USSD tests, and generates a CycloneDX environment SBOM artifact on each Python version.
+- Current PR CI run 51235061302 passed compile, main/API tests, standalone USSD tests, CycloneDX SBOM generation and artifact upload on Python 3.10, 3.11 and 3.12.
 - The secure API test suite covers mock-only behavior, interactive USSD, missing/cross-origin rejection, invalid codes, browser session ownership, cookie persistence, oversized and chunked-body rejection, and rate limiting.
-- Only main existed at audit time and it was unprotected. Work is isolated on qualification/phase-1-7; main has not been modified.
+- Work remains isolated on qualification/phase-1-7; main has not been modified.
 - Repository has no release tags/artifacts and no open-source license grant. Source provenance, licensing and contributor terms remain an owner decision.
 - Runtime dependencies remain version ranges, not a complete pinned lockfile. CI SBOM artifacts are generated, but license/vulnerability review and lockfile generation remain open.
 - The GitHub integration cannot read branch protection (403 permission response); no protection settings were changed.
 
 ## Phase 2 — read-only hardware identification
 
-PLM read-only check: host 192.168.1.100/24, router gateway 192.168.1.1; router HTTP GET returned 200, 7,869 bytes and page title LTE Wireless Router. Port 80 was reachable; tested 443, 22, 23, 5555, 8080 and 8443 were not reachable in that test.
+Latest PLM read-only recheck (2026-12-23): 192.168.1.1:80 reachable; HTTP GET returned 200, 7,869 bytes and title "LTE Wireless Router". USB PnP enumeration again showed VID_1286/PID_4E3D composite device, MI_00 Remote NDIS, MI_02 COM5 and MI_04 COM6. Both serial ports remained unopened; no bytes or AT commands were sent. The USB RNDIS adapter was Up. No reset or reboot occurred.
 
-The 2026-12-23 PnP enumeration shows composite USB VID_1286/PID_4E3D, MI_00 Remote NDIS, MI_02 USB Serial Device COM5 and MI_04 USB Serial Device COM6. The two serial ports were not opened and no bytes or AT commands were sent. A separate Yuge ASR module FAQ shows one other module family's interface map, but that mapping is not assumed to apply to PBF3i_N11. The exact AT port remains unknown.
+The router's static JavaScript asset /js/base.js was retrieved by HTTP GET (200; 409,158 bytes). Static strings include signal and network telemetry labels (RSSI, RSRP, RSRQ), operator, network selection, APN, version and upgrade/backup labels. These strings establish only that the UI bundle contains related labels/code references; they do not prove that any endpoint is safe, authenticated, read-only, or suitable to invoke. No candidate API route was called and no form or settings action was executed.
+
+The two serial ports were not opened and no bytes or AT commands were sent. A separate Yuge ASR module FAQ shows one other module family's interface map, but that mapping is not assumed to apply to PBF3i_N11. The exact AT port remains unknown.
 
 ASR's official product pages describe the ASR1803 family as Cat.4 and mention Cortex-A7, Linux/RTOS and QSPI NOR/NAND support. Those are SoC-family statements, not confirmation of this board's flash part, boot configuration or PCB revision.
 
 ## Phase 3 — stock firmware recovery
 
-The exact historical sample filename, reported size and SHA-256 are recorded in hardware/qualification/STOCK_FIRMWARE_RECOVERY.md. The actual bytes were not found in the accessible repository or Library search, and the reported hash was not independently recomputed. A sample update file is not a substitute for a full stock backup. No image extraction, repacking or writing was performed.
+The exact historical sample filename, reported size and SHA-256 are recorded in hardware/qualification/STOCK_FIRMWARE_RECOVERY.md. A recursive Git tree inspection of the current qualification commit found no .bin, .img, .ubi, .itb, .trx, .elf or .dtb firmware/build payload; only the recovery-status document matched firmware-related paths. The exact binary was also not found in the accessible Library search. The reported hash was not independently recomputed. A sample update file is not a substitute for a full stock backup. No image extraction, repacking or writing was performed.
 
 ## Phase 4 — safe root method and recovery
 
