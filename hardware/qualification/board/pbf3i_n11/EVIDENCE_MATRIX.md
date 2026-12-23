@@ -84,3 +84,13 @@ Detailed offline findings and component offsets: `FIRMWARE_PACKAGE_ANALYSIS.md`.
 | Nigerian band overlap | Certificate's B3/B8 overlap NCC's nationwide 1800/900 assignments; B20/B28/B7/B38 are not listed in certificate | Cross-source engineering inference | Moderate; model/revision linkage still unverified | Ask OEM for complete RF band matrix; measure actual EARFCN per operator SIM |
 | “LTE 800” label in certificate | Listed UL 824–849 / DL 869–894 MHz maps to 3GPP LTE B5, not B20 | Standards-based mapping | High | Do not confuse with NCC's 800 MHz B20 allocation |
 | LTE 2100 / B1 and B40 | Certificate lists 1920–1980 / 2110–2170 MHz B1 and 2300–2400 MHz B40 | Regulatory model-level evidence | High for certificate; local operator deployment unknown | Test only if local network advertises/serves those bands |
+
+
+## Official HKM0127+ supported-band evidence — 2026-12-23
+
+| Item | Evidence / source | Classification | Confidence | Remaining work |
+|---|---|---|---|---|
+| HKM0127+ band matrix | HKM official product page lists FDD 1/3/5/8 and TDD 40; CPU ASR1803 | Manufacturer model-level specification | High for model; exact PBF3i_N11 PCB revision link still needs OEM confirmation | Obtain written confirmation that this published model spec covers the exact N11 board/serial |
+| Model-level government certification | Certificate 110089/DJID/2025 lists frequency ranges mapping to B5/B8/B3/B1/B40 | Regulatory model-level evidence | High for certificate record | Obtain underlying accredited radio test report |
+| Nigerian common-band overlap | NCC 900/1800/2.1GHz assignment sheets include MTN, Airtel, Glo and 9mobile/T2; these map to B8/B3/B1 | Cross-source engineering inference | Moderate to high for allocation overlap; not proof of local LTE deployment | Measure actual RAT/EARFCN per SIM in Kano |
+| Unsupported-band assumption | B20/B28/B7/B38 are absent from HKM's published HKM0127+ band list | Manufacturer published list | High for published list; not definitive for unlisted board revisions | Do not promise or attempt to enable these bands absent OEM evidence |
