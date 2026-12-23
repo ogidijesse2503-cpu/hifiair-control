@@ -57,9 +57,20 @@ A Yuge ASR module FAQ documents one vendor's interface numbering for its CLM920 
 | Package structure | LOAD_TABLE_SIGN, nine RW_CPZ code-region labels plus RW_CPZ_AREMAIN_, multiple valid LZMA streams and web/config resources | Direct file observation | High for identified structure | Decode vendor-specific table semantics only with additional reliable documentation |
 | Modem software clues | Decompressed strings include LTE/RRC, EMAC, NAS/EPS and SIM/USIM references | Direct file observation | High that these strings exist | Do not infer source-level completeness or enabled features from strings alone |
 | Wi-Fi/system clues | Decompressed payloads include WLAN settings, RTOS and system configuration references | Direct file observation | High that these strings exist | Identify chipset, bus and driver from board/driver evidence |
-| RF profile label | 32 KiB payload contains Falcon_PBF3i_N10_XP5733-41_RFAPI_v5.53d_FEM_v5.45_RC11_20241114; product config says PBF3i_N11 | Direct file observation; compatibility unresolved | High for text; low for meaning | Verify RF/FEM component population and N10/N11 compatibility with vendor evidence |
+| RF profile label | 32 KiB payload contains Falcon_PBF3i_N10_XP5733-41_RFAPI_v5.53d_FEM_v5.45_RC11_20241114; product config says PBF3i_N11 | Direct file observation | High for text | Preserve exact profile; owner reports this N10-named RFAPI/FEM is currently running on this N11. Board-wide equivalence and all-band calibration remain unverified |
 | NVM/FOTA markers | NVM_BEGIN/END, FOTA_PKG, UPDATER markers and TerminalProfile.nvm/SystemControl.nvm references | Direct file observation | High for markers | Does not prove complete unit-specific NVRAM/calibration or restorable backup |
 | Full-flash status | Package contains compressed update regions and padding; no complete physical partition map or full-flash backup established | Engineering conclusion | High that completeness is unproven | Obtain documented full stock backup and recovery path |
 | Flash/root authorization | No flash, reset, reboot, modem command or configuration write performed | Direct activity record | High | No-go until full backup, signature policy, partition map and recovery are verified |
 
 Detailed offline findings and component offsets: `FIRMWARE_PACKAGE_ANALYSIS.md`. The original firmware binary and decompressed payloads are not committed to the repository.
+
+
+## Owner-reported operational RF compatibility — 2026-12-23
+
+| Item | Evidence / source | Classification | Confidence | Remaining work |
+|---|---|---|---|---|
+| Current N10 RFAPI/FEM on N11 | Owner explicitly reports that the N10 RFAPI/FEM software package is currently running on the N11 router; package itself contains the matching N10-labelled profile string | Owner-reported runtime observation + direct package string | High for current configuration as reported; not independently queried from device | Preserve exact working profile. Obtain PCB BOM and OEM confirmation before claiming cross-revision or all-band calibration equivalence |
+| ASR1803 RAM integration | ASR official product pages describe integrated RF/RAM and QSPI NOR/NAND flash support | Vendor-family statement | High at SoC family level | Exact N11 external flash marking and geometry still required |
+| Nigerian LTE band plan | NCC assignment sheets cover 700/800/900/1800/2600 MHz and include nationwide state rows | Regulator assignment data | High for listed assignments; not a live site-band scan | Measure actual EARFCN/band by SIM in Kano and other test locations |
+| USSD protocol | ETSI TS 27.007 Release 18 clause 7.15 defines +CUSD command/status/session behavior | Standards reference | High for protocol contract | Verify target modem implementation and actual AT port |
+| Full-flash readback risk | Quectel support says readback/factory NV export is unsupported for its separate ASR1803 EC200A module | Vendor support statement for another product only | High for that product; low transferability to RF31 | Obtain RF31-specific OEM recovery/readback answer |
