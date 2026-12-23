@@ -24,3 +24,14 @@ Target operators: MTN, Airtel, Glo and T2 (formerly 9mobile). This is a test spe
 - USSD requests can trigger carrier-side actions or charges. Obtain explicit confirmation for each live code and never auto-retry.
 - Test all four operators independently; success on one network does not imply success on another.
 - Run the full matrix only after the modem control path and a safe recovery plan are verified.
+
+
+## Band coverage evidence — must be qualified per SIM and location
+
+A government radio certificate for the commercial model HKM0127+ lists 824–849/869–894 MHz (LTE B5), 880–915/925–960 MHz (B8), 1710–1785/1805–1880 MHz (B3), 1920–1980/2110–2170 MHz (B1), and LTE B40 at 2300–2400 MHz TDD. It does not explicitly list B20, B28, B7 or B38. The certificate does not identify the exact PBF3i_N11 PCB revision, so these are model-level evidence pending OEM confirmation:
+https://sertifikasi.postel.go.id/sertifikat/104221
+
+NCC assignments include 700/B28, 800/B20, 900/B8, 1800/B3 and 2600/B7/B38:
+https://www.ncc.gov.ng/industry/spectrum-administration/frequency-management-assignment
+
+For each SIM, record the actual serving EARFCN and LTE band. Prioritize B3/B8 first; treat B20/B28/B7/B38 as unverified until OEM documentation or actual modem reporting establishes support. Do not infer B20 from the certificate's “LTE 800” label: its listed frequencies are B5, not B20. Also record home PLMN, serving PLMN and roaming state, especially for T2 because of the MTN national-roaming agreement.
