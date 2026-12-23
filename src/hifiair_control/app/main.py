@@ -50,7 +50,7 @@ else:
 
     transport = MockAtTransport()
 
-controller = UssdController(transport, timeout=float(os.getenv("HIFIAIR_USSD_TIMEOUT", "25")))
+controller = UssdController(transport, timeout=float(os.getenv("HIFIAIR_USSD_TIMEOUT", "120")))
 app = FastAPI(title="HiFiAir Control", version="0.2.0", docs_url=None, redoc_url=None)
 WEB = Path(__file__).resolve().parent.parent / "web"
 logger = logging.getLogger("hifiair_control.audit")
@@ -168,6 +168,7 @@ def health():
         "board": "PBF3i_N11",
         "hardware_integration": "mock" if MODE == "mock" else "serial-configured",
         "firmware_flashable": False,
+        "ussd_timeout_seconds": controller._timeout,
     }
 
 def _pack(result) -> dict:
