@@ -1,29 +1,39 @@
 # Stock firmware recovery and image-analysis status
 
-## Known metadata (not a recovered binary)
+## Recovered OEM package
 
-A prior engineering record identifies the following sample:
+The exact historical sample has now been uploaded and verified offline:
 
-- Filename: PBF3i_RF31_HKM0127_V002_2025-07-17-11-29-14.bin
-- Reported size: 7,544,832 bytes
-- Reported SHA-256: 5AD7A0E1EC0AD2BF9B7D5D2BC4549001B84DA18585491A4AA05113711B91BC8D
-- Reported board: PBF3i_N11
-- Reported platform family: PXA1803
-- Reported family string: MIFI3_CP53
+- Filename: `PBF3i_RF31_HKM0127_V002_2025-07-17-11-29-14.bin`
+- Size: 7,544,832 bytes
+- Computed SHA-256: `5AD7A0E1EC0AD2BF9B7D5D2BC4549001B84DA18585491A4AA05113711B91BC8D`
+- Historical SHA-256: exact match
+- Embedded product class: `PBF3i_RF31_HKM0127_128Mb`
+- Embedded hardware version: `PBF3i_N11`
+- Embedded main chip: `PXA1803`
+- Embedded web UI: `NZ_MIFI_WEB_V1.05.5.20`
 
-These values are historical metadata only. The binary itself was not found in the accessible repository tree or the prior Library search, and the hash has not been recomputed in this phase. The binary's version spelling V002 versus the device UI's reported VO02 is unresolved.
+The binary has a vendor load table, nine named CP code regions plus a remainder region, multiple valid LZMA-compressed payloads, configuration/web resources, RF-related data and NVM/FOTA/updater markers. Detailed offsets and findings are recorded in `FIRMWARE_PACKAGE_ANALYSIS.md`.
+
+## Important qualification
+
+**The file is a structured OEM update package, not a verified full-flash backup.** Successful decompression and embedded board identifiers do not establish that it contains every physical partition or the bootloader, complete device-specific NVRAM, calibration, or recovery data.
+
+An RF component string names `PBF3i_N10_XP5733-41_RFAPI_v5.53d_FEM_v5.45_RC11_20241114`, while embedded product configuration identifies `PBF3i_N11`. This discrepancy is unresolved and must be checked against the actual board/RF/FEM population or vendor compatibility documentation before any image can be considered flashable.
 
 ## Recovery decision
 
-1. Obtain the exact original vendor update file from a legitimate source or the device's supported export mechanism, if one exists.
-2. Preserve the original bytes unchanged and calculate SHA-256 locally.
-3. Confirm board/version metadata and compare it with the device's displayed version.
-4. Inspect file structure offline only; do not modify or repack it.
-5. Determine whether the file is a full image or only an update payload.
-6. Identify signature verification, partition layout, boot chain and recovery procedure.
-7. Obtain a separate complete stock backup using a documented, non-destructive method before any future write operation.
-8. Independently verify the backup and rehearse recovery on a separate recoverable unit.
+1. Preserve the original uploaded bytes unchanged; retain the computed SHA-256.
+2. Continue offline analysis only. Do not modify, repack, patch, or flash this update package.
+3. Identify the exact PCB revision, flash part/geometry and RF/FEM components without disturbing the working router.
+4. Obtain a documented complete stock backup or vendor recovery package covering boot, system, modem, RF and NVM regions.
+5. Establish device-specific physical partition layout, image signature/checksum rules, boot chain and recovery procedure.
+6. Resolve the N10 RFAPI versus N11 product configuration discrepancy.
+7. Verify that device-specific calibration, IMEI/NVRAM and SIM-unlock state can be preserved and restored.
+8. Rehearse recovery on a separate recoverable unit before any write operation.
 
 ## Current no-go
 
-No stock binary, complete backup, partition map, verified recovery path or signing policy is currently available. Therefore no root method, custom image or flashing instructions are authorized. Do not infer that a firmware update file is a complete backup. Preserve modem calibration, IMEI, NVRAM, SIM-unlock state and the current working firmware.
+No complete full-flash backup, verified physical partition map, confirmed signing policy, or tested recovery path is available. No persistent-root method or flashable custom image is established.
+
+**Do not flash this file.** Preserve the current working firmware, modem calibration, IMEI, NVRAM and SIM-unlock state. Keep the OEM package and all decompressed proprietary payloads private; do not commit them to the repository.
