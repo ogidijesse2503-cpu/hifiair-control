@@ -1,32 +1,32 @@
-# Release status — Engineering Preview v0.1
+# Release status — Engineering Preview v0.2.0
 
-## Recovered artifacts
+## Software source preview
+
+The qualification branch integrates the recovered USSD v2 controller into the FastAPI application and adds a mock-first interactive transport. The default mode remains mock and cannot contact the carrier or physical router. API write requests require a valid Host, same-origin Origin header, bounded request size and rate-limit budget. Browser sessions own their active USSD session. Serial mode additionally requires a bearer token and an explicitly configured serial path.
+
+The CI workflow covers Python 3.10, 3.11 and 3.12, compiles source, runs main/API and standalone USSD tests, and produces CycloneDX environment SBOM artifacts.
+
+## Historical recovered archives
 
 | Artifact | Recorded archive SHA-256 | Recovery result |
 |---|---|---|
-| Main engineering package | `d12cb75e0c4b656ef6813f2cf9fc18126a7755b06a1d82898c40bfd4dc94ce2b` | Archive recovered; verifier reports 15 files, status ok, flashable false |
-| USSD component v2 | `d1e553b233962f9588cdc7051dc5018da01b4b6e39bd24f423a256533e38be17` | Archive recovered; 7 unit tests pass |
-| Hardware research update | `13e81538bcb37dfc6899e69b9c9b68af4982e7c5fa7fc7c3da587dcd31ef3255` | Research scaffold recovered; no firmware binary included |
+| Main engineering package | d12cb75e0c4b656ef6813f2cf9fc18126a7755b06a1d82898c40bfd4dc94ce2b | Recovered archive; verifier previously reported 15 files, flashable false |
+| USSD component v2 | d1e553b233962f9588cdc7051dc5018da01b4b6e39bd24f423a256533e38be17 | Recovered archive; seven baseline tests |
+| Hardware research update | 13e81538bcb37dfc6899e69b9c9b68af4982e7c5fa7fc7c3da587dcd31ef3255 | Research scaffold; no firmware binary |
 
-These hashes identify recovered ZIP archives, not firmware images. An unofficial firmware sample is referenced by metadata/hash in research notes only and is intentionally excluded.
+These hashes identify ZIP archives, not firmware images. They have not been re-created or re-hashed by this branch.
 
-## Validation performed during repository preparation
+## Hardware status
 
-- Main package verifier: passed.
-- Main v0.1 unit tests: 6 passed.
-- Standalone USSD v2 unit tests: 7 passed.
-- Secret-pattern scan over recovered text files: no credential/token/private-key matches found.
-- Compiled Python caches: excluded.
-- Vendor/OEM firmware, bootloader, flash dumps, calibration data and images: excluded.
-- License files / SPDX declarations: none found in recovered source archives.
+No verified full stock firmware binary/backup, flash geometry, partition map, bootloader recovery procedure, signing policy, board kernel/device tree, Wi-Fi chipset/driver/calibration, or internal modem-control path is available. The historical sample filename/hash in hardware/qualification/STOCK_FIRMWARE_RECOVERY.md is metadata only; its bytes are not in the accessible repository.
 
-## Not established
+## Release decision
 
-- No verified complete stock firmware backup.
-- No verified bootloader/recovery path or flash/partition geometry.
-- No exact Wi-Fi chipset/driver.
-- No exact internal modem control path.
-- No board-specific kernel/device tree or complete Buildroot external tree.
-- No reproducible firmware image.
+- Software source preview: in qualification; CI results must be checked on this branch before merging.
+- Firmware binary: none.
+- Flashable: **false**.
+- Rooted/persistent root: **not established**.
+- Physical router tests: read-only HTTP/IP/port discovery only; no modem command or setting change.
+- Operator acceptance: MTN, Airtel, Glo and T2 all pending.
 
-This is a source and documentation preview, not a flashable release.
+No firmware upload, reset, reboot, partition write or flashing is authorized. Preserve SIM-unlock state, IMEI, calibration, NVRAM and the current working firmware.
