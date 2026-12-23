@@ -271,3 +271,11 @@ We are not requesting private signing keys or a method to bypass security. We ne
 - T2 APN: https://www.t2mobile.com.ng/data
 
 Final decision: continue read-only qualification. No firmware write or root operation until all target-specific recovery gates pass.
+
+
+## 13. Code review finding — USSD response timeout
+
+The current FastAPI application sets HIFIAIR_USSD_TIMEOUT to 25 seconds by default (src/hifiair_control/app/main.py), overriding the controller class's 30-second default. A Quectel EC20 AT command manual describes a maximum +CUSD response time of 120 seconds, determined by the network. That is a related modem-family reference, not the RF31's confirmed timeout:
+- https://docs.rs-online.com/e814/0900766b8147dbbd.pdf
+
+Action: keep the timeout configurable, obtain the RF31 modem's own command manual, and test slow carrier responses. The UI/client/proxy timeout must be coordinated with the modem timeout. Do not automatically retry on timeout; report the session as uncertain until an explicit cancellation or terminal URC is observed.
