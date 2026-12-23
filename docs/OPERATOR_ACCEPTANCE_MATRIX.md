@@ -35,3 +35,11 @@ NCC assignments include 700/B28, 800/B20, 900/B8, 1800/B3 and 2600/B7/B38:
 https://www.ncc.gov.ng/industry/spectrum-administration/frequency-management-assignment
 
 For each SIM, record the actual serving EARFCN and LTE band. Prioritize B3/B8 first; treat B20/B28/B7/B38 as unverified until OEM documentation or actual modem reporting establishes support. Do not infer B20 from the certificate's “LTE 800” label: its listed frequencies are B5, not B20. Also record home PLMN, serving PLMN and roaming state, especially for T2 because of the MTN national-roaming agreement.
+
+
+## Additional NCC 2.1 GHz/B1 qualification
+
+NCC's 2.1 GHz assignment sheet includes the four target operators (MTN, Glo, 9mobile/T2 and Airtel) across the 1920–1980 MHz uplink / 2110–2170 MHz downlink allocation, which maps to LTE B1 under 3GPP TS 36.101:
+https://www.ncc.gov.ng/media/1068/view
+
+The HKM0127+ certificate also lists B1. Include B1 in the operator matrix, but confirm the actual serving RAT and EARFCN because the allocation itself does not establish that a particular local site uses LTE rather than UMTS/3G.
