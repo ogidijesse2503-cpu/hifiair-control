@@ -345,3 +345,32 @@ Updated baseline band priority for the four target operators:
 - B40 (2300 MHz): certificate lists it, but NCC's 2.3 GHz sheet primarily lists other broadband providers rather than the four MNOs; test only where a local cell is actually available.
 - B5 (824–849/869–894): appears in the HKM0127+ certificate but is not the same as NCC's 800 MHz B20 allocation.
 - B20/B28/B7/B38: still not shown on the certificate; OEM confirmation is needed before claiming support.
+
+
+## 16. Official HKM product specification — band matrix confirmed at model level
+
+HKM's official product page for model HKM0127+ lists:
+- LTE Cat.4, maximum rated peak 150 Mbps downlink / 50 Mbps uplink.
+- FDD LTE bands 1, 3, 5 and 8.
+- TDD LTE band 40.
+- CPU ASR1803.
+- Wi-Fi 6 2.4 GHz 802.11 b/g/n/ax.
+- https://hkm.co.id/product/detail/28
+
+This is the strongest public band evidence found because it is the manufacturer's own product page and its model/SoC align with the recovered RF31/HKM0127/PXA1803 package metadata. It remains model-level evidence rather than a serial-number/PCB-revision-specific BOM. The Indonesian government certificate 110089/DJID/2025 independently lists the corresponding frequencies:
+https://sertifikasi.postel.go.id/sertifikat/104221
+
+### Engineering consequence
+
+The supported band matrix for the HKM0127+ product should be treated as FDD B1/B3/B5/B8 and TDD B40 unless the OEM supplies a revision-specific addendum. Do not assume B20, B28, B7 or B38. The certificate's generic “LTE 800” label is 824–849 MHz UL / 869–894 MHz DL, which maps to B5, not B20.
+
+For the user's four target MNOs:
+- B3 and B8 are the first baseline bands to validate.
+- B1 is a second candidate; confirm the local site is using LTE, not UMTS.
+- B5 is not the same as the NCC 800 MHz B20 allocation.
+- B40 is a supported device band, but the NCC 2.3 GHz assignment sheet lists other broadband providers in the local region rather than the four target MNOs.
+- B20/B28/B7/B38 are outside the manufacturer's published HKM0127+ band list and must not be promised.
+
+The official HKM page makes baseline all-operator operation technically plausible because NCC's 900 MHz, 1800 MHz and 2.1 GHz allocation sheets list MTN, Airtel, Glo and 9mobile/T2. This does not prove a local LTE deployment on each band. The next test must capture RAT + EARFCN + serving PLMN for every SIM at the actual location.
+
+The project should no longer spend effort trying to add B20/B28/B7/B38 in software unless the OEM proves that the specific N11 RF hardware actually supports them. A firmware band mask cannot create missing PA/FEM, filter, duplexer or antenna coverage.
