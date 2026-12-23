@@ -67,3 +67,10 @@ GitHub Actions tests Python 3.10, 3.11 and 3.12, runs both unit-test suites, com
 ## Release decision
 
 This is a source and engineering preview, not a flashable release. No root claim, custom image or device installation is authorized until the ten PBF3i_N11 porting gates are independently evidenced and recovery is rehearsed on a separate recoverable unit.
+
+
+## APN and operator qualification workspace
+
+The Network page includes a local APN profile library and a manual operator evidence log. APN profiles are user-entered reference data only and are never pushed to the router. No carrier APN defaults are assumed. The diagnostic log records home and serving PLMN separately (important when roaming), RAT, EARFCN, band, RSRP/RSRQ/SINR, APN and data/USSD outcomes; it can be exported as CSV. The log is application-memory only and is cleared when the server process restarts.
+
+USSD uses a configurable `HIFIAIR_USSD_TIMEOUT` (default 120 seconds; allowed range 1–180). The serial transport uses a background reader and does not flush the input buffer, preserving unsolicited `+CUSD` notifications. This does not qualify the RF31's COM interfaces: serial mode must remain disabled until the exact port and recovery path are verified.
