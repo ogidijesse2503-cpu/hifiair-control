@@ -18,7 +18,11 @@ All hardware tasks remain read-only until a verified backup and recovery path ex
 Do not ask contributors to upload OEM firmware, full flash dumps, bootloader blobs, calibration/NVRAM, IMEI/SIM identifiers or credentials.
 
 
-| USSD response timeout | Open | Current FastAPI default is 25 seconds. Related Quectel EC20 documentation allows up to 120 seconds depending on network; obtain RF31-specific modem guidance, coordinate API/UI timeout and test slow responses without automatic retries. |
+| USSD response timeout | Implemented in software | Default is configurable at 120 seconds (1–180 second bound); controller rejects invalid timeout values. RF31-specific network timing remains unqualified. |
 
 
-| Preserve unsolicited modem result codes | Open | PySerialTransport currently resets the input buffer before each command; replace blind clearing with a persistent URC reader/dispatcher and test +CUSD arriving before/after OK, after timeout, while idle and during cancellation. Keep live serial mode disabled until RF31 AT behavior is documented. |
+| Preserve unsolicited modem result codes | Implemented with simulated serial tests | Dedicated reader preserves +CUSD before/after final OK, idle notifications and late notifications after timeout; no input-buffer reset. Actual RF31 serial behavior remains unqualified and serial mode must stay disabled until the port is verified. |
+
+
+| APN profile reference library | Implemented (local only) | User-defined profiles with validation and duplicate protection; never writes APN settings to the router. No unverified carrier defaults are preloaded. |
+| Operator diagnostics and CSV export | Implemented (manual evidence) | Captures home/serving PLMN, RAT, EARFCN, band, RSRP/RSRQ/SINR, APN and test outcomes; excludes device identifiers and credentials. Live telemetry remains blocked. |
