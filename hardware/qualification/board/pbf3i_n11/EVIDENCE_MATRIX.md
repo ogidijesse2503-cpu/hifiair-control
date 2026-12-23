@@ -11,8 +11,8 @@ Last reviewed: 2026-12-23. This matrix separates direct observations, repository
 | Stock firmware sample metadata | PBF3i_RF31_HKM0127_V002_2025-07-17-11-29-14.bin, 7,544,832 bytes, SHA-256 5AD7A0E1EC0AD2BF9B7D5D2BC4549001B84DA18585491A4AA05113711B91BC8D | Historical metadata only | Medium | Actual binary not present in accessible project files; hash not independently recomputed |
 | Platform | ASR1803 / PXA1803 family identification in recovered context | Repository-recorded evidence | High at family level | Exact silicon stepping/package and PCB population unverified |
 | Modem | ASR / Nezha_MIFI revision 1.057.072 recorded in recovered context | Repository-recorded evidence | Medium-high | Obtain direct read-only device evidence |
-| Cellular capability | LTE Cat.4; not 5G | Repository-recorded evidence | High at product-family level | Verify modem capability report if safely exposed |
-| USB serial interfaces | Earlier PLM PnP enumeration recorded COM5 and COM6, USB VID 1286, PID 4E3D, interfaces 02 and 04 | Historical direct observation | Medium | Re-enumerate read-only; do not send AT commands |
+| Cellular capability | ASR's official ASR1803 product page describes a Cat.4 baseband/RF platform; project device context reports LTE Cat.4 | Vendor statement + repository evidence | High for ASR1803 family; not a full device test | Verify modem capability report if safely exposed |
+| USB composite device | PLM PnP enumeration on 2026-12-23: VID 1286 / PID 4E3D, device status OK; MI_00 is Remote NDIS, MI_02 is USB Serial Device COM5, MI_04 is USB Serial Device COM6 | Direct observation | High for USB interface descriptors | Identify functions only through read-only evidence; do not open serial ports or transmit bytes |
 | Internal modem AT path | No verified endpoint; tested router TCP ports do not expose a known AT console | Unknown | None | Identify with read-only driver/USB descriptor evidence |
 | Wi-Fi chipset / bus | Not established | Unknown | None | Identify exact chip, bus, driver, firmware and calibration dependency |
 | RAM / flash | Part numbers and geometry not established | Unknown | None | Read-only chip/boot log evidence; no probing writes |
@@ -27,3 +27,8 @@ Last reviewed: 2026-12-23. This matrix separates direct observations, repository
 - Record date, method, tool/version and SHA-256 for any file used as evidence.
 - Do not treat a static JavaScript endpoint string, a USB COM port, or a related model's specification as proof of a usable modem interface.
 - Do not send diagnostic AT commands until the target port is identified and the command is explicitly confirmed read-only and safe for the live data session.
+
+
+## Vendor-family reference
+
+ASR's official ASR1803 product information describes the chip family as Cat.4, with an integrated RF/baseband design, Cortex-A7 application processor, Linux/RTOS support and QSPI NOR/NAND boot options. These are vendor statements about the ASR1803 family, not proof that this router uses a particular memory part, boot configuration, kernel, partition map or board revision. Reference: https://www.asrmicro.com/en/goods/proinfo/10.html and https://www.asrmicro.com/en/goods/proinfo/44.html.
