@@ -22,6 +22,9 @@ Base commit: 9f201f82a646da49b5bc875ba3c9331576bfc737
 - Baseline commit: 9f201f82a646da49b5bc875ba3c9331576bfc737.
 - Baseline GitHub Actions run 49804792968 passed on Python 3.10, 3.11 and 3.12.
 - Current PR CI run 51235061302 passed compile, main/API tests, standalone USSD tests, CycloneDX SBOM generation and artifact upload on Python 3.10, 3.11 and 3.12.
+
+- Follow-up documentation commits were pushed after the passing code-validation run. The first follow-up CI run (51236407912) was cancelled by the second documentation push; the connected GitHub credential cannot rerun that cancelled run (403). The successful code-validation run remains 51235061302; a fresh run on the final documentation tip is required before merge.
+
 - The secure API test suite covers mock-only behavior, interactive USSD, missing/cross-origin rejection, invalid codes, browser session ownership, cookie persistence, oversized and chunked-body rejection, and rate limiting.
 - Work remains isolated on qualification/phase-1-7; main has not been modified.
 - Repository has no release tags/artifacts and no open-source license grant. Source provenance, licensing and contributor terms remain an owner decision.
