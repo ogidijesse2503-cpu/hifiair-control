@@ -60,7 +60,7 @@ Additional compressed regions were found after the CP code table. One 32 KiB dec
 
 `Falcon_PBF3i_N10_XP5733-41_RFAPI_v5.53d_FEM_v5.45_RC11_20241114__RFVersion`
 
-This is an important unresolved compatibility point: the package's embedded device configuration says `PBF3i_N11`, while this RF profile label names `PBF3i_N10`. It may be a shared RF component or a variant-specific dependency; the binary alone does not resolve that. Do not substitute, edit, or flash RF data until the physical RF/FEM population and vendor compatibility are confirmed.
+The package's embedded device configuration says `PBF3i_N11`, while this RF profile label names `PBF3i_N10`. The owner has explicitly confirmed that this N10 RFAPI/FEM software package is currently running on the N11 router. Therefore, operational compatibility is accepted for this exact current configuration based on owner-reported runtime evidence. This does not prove cross-revision board equivalence, exact physical RF/FEM BOM, calibration correctness across every band, or compatibility with modified firmware. Preserve the currently working profile unchanged; do not substitute, edit, regenerate or flash RF data.
 
 The package also contains `NVM_BEGIN/END`, `FOTA_PKG_S/E`, `UPDATER_S/E`, RF-address marker names, and references to `TerminalProfile.nvm`, `SystemControl.nvm` and `aci_rtos.cfg`. These show that NVM/configuration-related structures are represented in the package. They do not prove that the file contains a complete device-specific NVRAM/calibration backup.
 
@@ -76,7 +76,7 @@ Not established:
 - That this is a complete byte-for-byte dump of all physical flash.
 - A complete physical partition map, bootloader layout, signing policy, or verified boot/recovery sequence.
 - Exact RAM/flash part numbers or board revision.
-- Whether the N10-labelled RFAPI/FEM component is correct for this N11 hardware.
+- Whether the exact physical RF/FEM BOM and factory calibration are validated across all bands and PCB revisions. Current N10 RFAPI/FEM operation on this N11 is owner-reported and accepted for this configuration.
 - Whether all device-specific RF calibration, IMEI/NVRAM, SIM-unlock state, and factory data are present and restorable.
 - A safe persistent-root method or a verified rollback procedure.
 
@@ -90,7 +90,7 @@ Next evidence required:
 1. Identify the exact PCB revision and RF/FEM components without disturbing the working router.
 2. Obtain a documented complete stock backup or vendor recovery package that covers every required boot, system, modem, RF and NVM region.
 3. Establish the package signature/checksum rules and physical partition map from reliable device-specific evidence.
-4. Resolve the N10 RFAPI versus N11 board label with vendor documentation or a matching known-good N11 image.
+4. Preserve the currently working N10 RFAPI/FEM profile; obtain OEM confirmation of the exact physical RF/FEM BOM and calibration scope across bands/revisions.
 5. Rehearse restore on a separate recoverable unit before any write operation.
 
 Preserve the original binary unchanged and keep it private. Do not publish the binary or decompressed proprietary payloads in the Git repository.
